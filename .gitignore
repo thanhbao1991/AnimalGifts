@@ -8,5 +8,4 @@ android/app/build/
 android/local.properties
 android/keystore/
 android/keystore.properties
-android/app/src/main/assets/
 __pycache__/

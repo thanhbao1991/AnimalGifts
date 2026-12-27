@@ -8,7 +8,7 @@
   "suuTap": "Sưu tập",
   "cham": "Chạm vào hộp quà!",
   "hinhVe": "Hình vẽ",
-  "hinhThat": "Hình thật",
+  "hinhThat": "Giống thật",
   "nhac": "Nhạc",
   "phuHuynh": "Phụ huynh: giữ để mở",
   "chonTieng": "Chọn ngôn ngữ của bé",
@@ -22,7 +22,7 @@
   "phRiengTuND": "Không quảng cáo, không mua hàng, không đăng nhập. App không thu thập và không gửi đi bất kỳ thông tin nào. Lựa chọn của bé và các con vật đã gặp chỉ lưu trên máy này, xoá app là mất.",
   "phNutWeb": "Xem chính sách trên web",
   "phNguon": "Hình và giọng đọc",
-  "phNguonND": "Giọng đọc do máy tạo (Vivibe, Google Gemini). Hình thật là ảnh thuộc phạm vi công cộng (CC0). Phần lớn hình vẽ là Fluent Emoji của Microsoft, giấy phép MIT bên dưới; một số hình do AI vẽ.",
+  "phNguonND": "Giọng đọc do máy tạo (Vivibe, Google Gemini). Hình giống thật do AI vẽ (Google Gemini). Phần lớn hình vẽ là Fluent Emoji của Microsoft, giấy phép MIT bên dưới; một số hình do AI vẽ.",
   "phHoi": "Nhờ người lớn trả lời để tiếp tục"
  },
  {
@@ -34,7 +34,7 @@
   "suuTap": "My animals",
   "cham": "Tap the gift!",
   "hinhVe": "Cartoon",
-  "hinhThat": "Photo",
+  "hinhThat": "Realistic",
   "nhac": "Music",
   "phuHuynh": "Parents: press and hold",
   "chonTieng": "Choose a language",
@@ -48,7 +48,7 @@
   "phRiengTuND": "No ads, no purchases, no sign-in. The app does not collect or send any information. Your choices and the animals your child has met are stored only on this device and are removed when you delete the app.",
   "phNutWeb": "Read the privacy policy online",
   "phNguon": "Pictures and voices",
-  "phNguonND": "Voices are computer-generated (Vivibe, Google Gemini). Photos are in the public domain (CC0). Most drawings are Microsoft Fluent Emoji under the MIT License below; some were drawn with AI.",
+  "phNguonND": "Voices are computer-generated (Vivibe, Google Gemini). The realistic pictures are not photographs: they were created with AI (Google Gemini). Most drawings are Microsoft Fluent Emoji under the MIT License below; some were drawn with AI.",
   "phHoi": "Ask a grown-up to answer to continue"
  },
  {
@@ -60,7 +60,7 @@
   "suuTap": "我的动物",
   "cham": "点一点礼物盒！",
   "hinhVe": "卡通",
-  "hinhThat": "照片",
+  "hinhThat": "写实",
   "nhac": "音乐",
   "phuHuynh": "家长请长按",
   "chonTieng": "选择语言",
@@ -74,7 +74,7 @@
   "phRiengTuND": "没有广告，没有购买，无需登录。本应用不收集、也不发送任何信息。您的设置和孩子遇到过的动物只保存在本设备上，删除应用后即被清除。",
   "phNutWeb": "在网页上查看隐私政策",
   "phNguon": "图片与声音",
-  "phNguonND": "声音由计算机生成（Vivibe、Google Gemini）。照片属于公有领域（CC0）。大部分图画为 Microsoft Fluent Emoji，采用下方的 MIT 许可证；部分图画由 AI 绘制。",
+  "phNguonND": "声音由计算机生成（Vivibe、Google Gemini）。写实图片并非照片，由 AI（Google Gemini）生成。大部分图画为 Microsoft Fluent Emoji，采用下方的 MIT 许可证；部分图画由 AI 绘制。",
   "phHoi": "请大人回答后继续"
  },
  {
@@ -86,7 +86,7 @@
   "suuTap": "Mis animales",
   "cham": "¡Toca el regalo!",
   "hinhVe": "Dibujo",
-  "hinhThat": "Foto",
+  "hinhThat": "Realista",
   "nhac": "Música",
   "phuHuynh": "Padres: mantener pulsado",
   "chonTieng": "Elige un idioma",
@@ -100,7 +100,7 @@
   "phRiengTuND": "Sin anuncios, sin compras, sin registro. La aplicación no recopila ni envía ninguna información. Los ajustes y los animales descubiertos se guardan solo en este dispositivo y se borran al eliminar la aplicación.",
   "phNutWeb": "Leer la política de privacidad en la web",
   "phNguon": "Imágenes y voces",
-  "phNguonND": "Las voces están generadas por ordenador (Vivibe, Google Gemini). Las fotos son de dominio público (CC0). La mayoría de los dibujos son Fluent Emoji de Microsoft, con la licencia MIT de abajo; algunos se dibujaron con IA.",
+  "phNguonND": "Las voces están generadas por ordenador (Vivibe, Google Gemini). Las imágenes realistas no son fotos: se crearon con IA (Google Gemini). La mayoría de los dibujos son Fluent Emoji de Microsoft, con la licencia MIT de abajo; algunos se dibujaron con IA.",
   "phHoi": "Pide a un adulto que responda para continuar"
  },
  {
@@ -112,7 +112,7 @@
   "suuTap": "मेरे जानवर",
   "cham": "तोहफ़े को छुओ!",
   "hinhVe": "कार्टून",
-  "hinhThat": "फ़ोटो",
+  "hinhThat": "असली जैसा",
   "nhac": "संगीत",
   "phuHuynh": "माता-पिता: दबाकर रखें",
   "chonTieng": "भाषा चुनें",
@@ -126,7 +126,7 @@
   "phRiengTuND": "कोई विज्ञापन नहीं, कोई ख़रीदारी नहीं, कोई लॉगिन नहीं। ऐप कोई भी जानकारी इकट्ठा या साझा नहीं करता। आपकी पसंद और मिले हुए जानवरों की सूची केवल इसी डिवाइस पर रहती है और ऐप हटाने पर मिट जाती है।",
   "phNutWeb": "वेब पर गोपनीयता नीति पढ़ें",
   "phNguon": "चित्र और आवाज़ें",
-  "phNguonND": "आवाज़ें कंप्यूटर से बनाई गई हैं (Vivibe, Google Gemini)। फ़ोटो सार्वजनिक डोमेन (CC0) में हैं। अधिकांश चित्र Microsoft Fluent Emoji हैं, जो नीचे दिए MIT लाइसेंस के तहत हैं; कुछ AI से बनाए गए हैं।",
+  "phNguonND": "आवाज़ें कंप्यूटर से बनाई गई हैं (Vivibe, Google Gemini)। असली जैसी तस्वीरें फ़ोटो नहीं हैं, वे AI (Google Gemini) से बनाई गई हैं। अधिकांश चित्र Microsoft Fluent Emoji हैं, जो नीचे दिए MIT लाइसेंस के तहत हैं; कुछ AI से बनाए गए हैं।",
   "phHoi": "आगे बढ़ने के लिए किसी बड़े से जवाब दिलवाएँ"
  },
  {
@@ -138,7 +138,7 @@
   "suuTap": "حيواناتي",
   "cham": "المس الهدية!",
   "hinhVe": "رسوم",
-  "hinhThat": "صورة",
+  "hinhThat": "واقعي",
   "nhac": "موسيقى",
   "phuHuynh": "للوالدين: اضغط مطولًا",
   "chonTieng": "اختر اللغة",
@@ -152,7 +152,7 @@
   "phRiengTuND": "لا إعلانات ولا مشتريات ولا تسجيل دخول. لا يجمع التطبيق أي معلومات ولا يرسلها. تُحفظ اختياراتك والحيوانات التي قابلها طفلك على هذا الجهاز فقط، وتُحذف عند حذف التطبيق.",
   "phNutWeb": "قراءة سياسة الخصوصية على الويب",
   "phNguon": "الصور والأصوات",
-  "phNguonND": "الأصوات مولّدة بالحاسوب (Vivibe وGoogle Gemini). الصور ضمن الملكية العامة (CC0). معظم الرسوم من Microsoft Fluent Emoji بموجب ترخيص MIT أدناه، وبعضها مرسوم بالذكاء الاصطناعي.",
+  "phNguonND": "الأصوات مولّدة بالحاسوب (Vivibe وGoogle Gemini). الصور الواقعية ليست صورًا فوتوغرافية، بل أُنشئت بالذكاء الاصطناعي (Google Gemini). معظم الرسوم من Microsoft Fluent Emoji بموجب ترخيص MIT أدناه، وبعضها مرسوم بالذكاء الاصطناعي.",
   "phHoi": "اطلب من شخص بالغ الإجابة للمتابعة"
  },
  {
@@ -164,7 +164,7 @@
   "suuTap": "Meus animais",
   "cham": "Toque no presente!",
   "hinhVe": "Desenho",
-  "hinhThat": "Foto",
+  "hinhThat": "Realista",
   "nhac": "Música",
   "phuHuynh": "Pais: toque e segure",
   "chonTieng": "Escolha um idioma",
@@ -178,7 +178,7 @@
   "phRiengTuND": "Sem anúncios, sem compras, sem login. O aplicativo não coleta nem envia nenhuma informação. Suas escolhas e os animais encontrados ficam salvos só neste aparelho e são apagados quando o aplicativo é excluído.",
   "phNutWeb": "Ler a política de privacidade na web",
   "phNguon": "Imagens e vozes",
-  "phNguonND": "As vozes são geradas por computador (Vivibe, Google Gemini). As fotos são de domínio público (CC0). A maioria dos desenhos é Microsoft Fluent Emoji, sob a licença MIT abaixo; alguns foram desenhados com IA.",
+  "phNguonND": "As vozes são geradas por computador (Vivibe, Google Gemini). As imagens realistas não são fotos: foram criadas com IA (Google Gemini). A maioria dos desenhos é Microsoft Fluent Emoji, sob a licença MIT abaixo; alguns foram desenhados com IA.",
   "phHoi": "Peça a um adulto para responder e continuar"
  },
  {
@@ -190,7 +190,7 @@
   "suuTap": "Мои звери",
   "cham": "Нажми на подарок!",
   "hinhVe": "Рисунок",
-  "hinhThat": "Фото",
+  "hinhThat": "Как живые",
   "nhac": "Музыка",
   "phuHuynh": "Родителям: удерживайте",
   "chonTieng": "Выберите язык",
@@ -204,7 +204,7 @@
   "phRiengTuND": "Без рекламы, покупок и входа в аккаунт. Приложение не собирает и не отправляет никакой информации. Настройки и найденные животные хранятся только на этом устройстве и удаляются вместе с приложением.",
   "phNutWeb": "Политика конфиденциальности на сайте",
   "phNguon": "Картинки и голоса",
-  "phNguonND": "Голоса созданы компьютером (Vivibe, Google Gemini). Фотографии — общественное достояние (CC0). Большинство рисунков — Microsoft Fluent Emoji по лицензии MIT (ниже); некоторые нарисованы ИИ.",
+  "phNguonND": "Голоса созданы компьютером (Vivibe, Google Gemini). Реалистичные картинки — не фотографии, они созданы ИИ (Google Gemini). Большинство рисунков — Microsoft Fluent Emoji по лицензии MIT (ниже); некоторые нарисованы ИИ.",
   "phHoi": "Попросите взрослого ответить, чтобы продолжить"
  },
  {
@@ -216,7 +216,7 @@
   "suuTap": "ずかん",
   "cham": "タッチしてね！",
   "hinhVe": "え",
-  "hinhThat": "しゃしん",
+  "hinhThat": "リアル",
   "nhac": "おんがく",
   "phuHuynh": "ほごしゃの方：長押し",
   "chonTieng": "ことばを えらんでね",
@@ -230,7 +230,7 @@
   "phRiengTuND": "広告、課金、ログインはありません。アプリは情報を一切収集・送信しません。設定と出会った動物の記録はこの端末にだけ保存され、アプリを削除すると消えます。",
   "phNutWeb": "プライバシーポリシーをウェブで見る",
   "phNguon": "絵と音声について",
-  "phNguonND": "音声はコンピューターで作成しています（Vivibe、Google Gemini）。写真はパブリックドメイン（CC0）です。絵の多くは Microsoft の Fluent Emoji（下記 MIT ライセンス）で、一部は AI で描いています。",
+  "phNguonND": "音声はコンピューターで作成しています（Vivibe、Google Gemini）。リアルな絵は写真ではなく、AI（Google Gemini）で作成したものです。絵の多くは Microsoft の Fluent Emoji（下記 MIT ライセンス）で、一部は AI で描いています。",
   "phHoi": "大人の方が答えてください"
  },
  {
@@ -242,7 +242,7 @@
   "suuTap": "Meine Tiere",
   "cham": "Tippe auf das Geschenk!",
   "hinhVe": "Bild",
-  "hinhThat": "Foto",
+  "hinhThat": "Realistisch",
   "nhac": "Musik",
   "phuHuynh": "Eltern: gedrückt halten",
   "chonTieng": "Sprache wählen",
@@ -256,7 +256,7 @@
   "phRiengTuND": "Keine Werbung, keine Käufe, keine Anmeldung. Die App erfasst und sendet keinerlei Informationen. Einstellungen und entdeckte Tiere werden nur auf diesem Gerät gespeichert und beim Löschen der App entfernt.",
   "phNutWeb": "Datenschutzerklärung im Web lesen",
   "phNguon": "Bilder und Stimmen",
-  "phNguonND": "Die Stimmen sind computergeneriert (Vivibe, Google Gemini). Die Fotos sind gemeinfrei (CC0). Die meisten Zeichnungen sind Microsoft Fluent Emoji unter der unten stehenden MIT-Lizenz; einige wurden mit KI gezeichnet.",
+  "phNguonND": "Die Stimmen sind computergeneriert (Vivibe, Google Gemini). Die realistischen Bilder sind keine Fotos, sondern mit KI erstellt (Google Gemini). Die meisten Zeichnungen sind Microsoft Fluent Emoji unter der unten stehenden MIT-Lizenz; einige wurden mit KI gezeichnet.",
   "phHoi": "Bitte einen Erwachsenen antworten lassen"
  },
  {
@@ -268,7 +268,7 @@
   "suuTap": "Mes animaux",
   "cham": "Touche le cadeau !",
   "hinhVe": "Dessin",
-  "hinhThat": "Photo",
+  "hinhThat": "Réaliste",
   "nhac": "Musique",
   "phuHuynh": "Parents : appui long",
   "chonTieng": "Choisis une langue",
@@ -282,7 +282,7 @@
   "phRiengTuND": "Pas de publicité, pas d’achat, pas de compte. L’application ne collecte et n’envoie aucune information. Vos choix et les animaux rencontrés sont enregistrés uniquement sur cet appareil et supprimés avec l’application.",
   "phNutWeb": "Lire la politique de confidentialité en ligne",
   "phNguon": "Images et voix",
-  "phNguonND": "Les voix sont générées par ordinateur (Vivibe, Google Gemini). Les photos sont dans le domaine public (CC0). La plupart des dessins sont des Fluent Emoji de Microsoft, sous la licence MIT ci-dessous ; certains ont été dessinés par IA.",
+  "phNguonND": "Les voix sont générées par ordinateur (Vivibe, Google Gemini). Les images réalistes ne sont pas des photos : elles ont été créées par IA (Google Gemini). La plupart des dessins sont des Fluent Emoji de Microsoft, sous la licence MIT ci-dessous ; certains ont été dessinés par IA.",
   "phHoi": "Demande à un adulte de répondre pour continuer"
  },
  {
@@ -294,7 +294,7 @@
   "suuTap": "내 동물",
   "cham": "선물을 눌러요!",
   "hinhVe": "그림",
-  "hinhThat": "사진",
+  "hinhThat": "실물처럼",
   "nhac": "음악",
   "phuHuynh": "보호자: 길게 누르기",
   "chonTieng": "언어를 골라요",
@@ -308,7 +308,7 @@
   "phRiengTuND": "광고, 구매, 로그인이 없습니다. 앱은 어떤 정보도 수집하거나 전송하지 않습니다. 설정과 만난 동물 기록은 이 기기에만 저장되며 앱을 삭제하면 함께 지워집니다.",
   "phNutWeb": "웹에서 개인정보처리방침 보기",
   "phNguon": "그림과 목소리",
-  "phNguonND": "목소리는 컴퓨터로 만들었습니다(Vivibe, Google Gemini). 사진은 퍼블릭 도메인(CC0)입니다. 그림 대부분은 아래 MIT 라이선스의 Microsoft Fluent Emoji이며 일부는 AI로 그렸습니다.",
+  "phNguonND": "목소리는 컴퓨터로 만들었습니다(Vivibe, Google Gemini). 실물 같은 그림은 사진이 아니라 AI(Google Gemini)로 만들었습니다. 그림 대부분은 아래 MIT 라이선스의 Microsoft Fluent Emoji이며 일부는 AI로 그렸습니다.",
   "phHoi": "계속하려면 어른이 답해 주세요"
  },
  {
@@ -320,7 +320,7 @@
   "suuTap": "สัตว์ของฉัน",
   "cham": "แตะกล่องของขวัญ!",
   "hinhVe": "การ์ตูน",
-  "hinhThat": "ภาพจริง",
+  "hinhThat": "เหมือนจริง",
   "nhac": "เพลง",
   "phuHuynh": "ผู้ปกครอง: กดค้างไว้",
   "chonTieng": "เลือกภาษา",
@@ -334,7 +334,7 @@
   "phRiengTuND": "ไม่มีโฆษณา ไม่มีการซื้อ ไม่ต้องเข้าสู่ระบบ แอปไม่เก็บและไม่ส่งข้อมูลใด ๆ การตั้งค่าและรายชื่อสัตว์ที่พบแล้วจะเก็บไว้ในเครื่องนี้เท่านั้น และจะหายไปเมื่อลบแอป",
   "phNutWeb": "อ่านนโยบายความเป็นส่วนตัวบนเว็บ",
   "phNguon": "ภาพและเสียง",
-  "phNguonND": "เสียงสร้างด้วยคอมพิวเตอร์ (Vivibe, Google Gemini) ภาพถ่ายเป็นสาธารณสมบัติ (CC0) ภาพวาดส่วนใหญ่คือ Microsoft Fluent Emoji ภายใต้สัญญาอนุญาต MIT ด้านล่าง บางภาพวาดด้วย AI",
+  "phNguonND": "เสียงสร้างด้วยคอมพิวเตอร์ (Vivibe, Google Gemini) ภาพเหมือนจริงไม่ใช่ภาพถ่าย แต่สร้างด้วย AI (Google Gemini) ภาพวาดส่วนใหญ่คือ Microsoft Fluent Emoji ภายใต้สัญญาอนุญาต MIT ด้านล่าง บางภาพวาดด้วย AI",
   "phHoi": "ให้ผู้ใหญ่ตอบเพื่อไปต่อ"
  },
  {
@@ -346,7 +346,7 @@
   "suuTap": "Koleksi",
   "cham": "Sentuh kadonya!",
   "hinhVe": "Kartun",
-  "hinhThat": "Foto",
+  "hinhThat": "Realistis",
   "nhac": "Musik",
   "phuHuynh": "Orang tua: tekan & tahan",
   "chonTieng": "Pilih bahasa",
@@ -360,7 +360,7 @@
   "phRiengTuND": "Tanpa iklan, tanpa pembelian, tanpa login. Aplikasi tidak mengumpulkan atau mengirim informasi apa pun. Pilihan Anda dan hewan yang sudah ditemui hanya disimpan di perangkat ini dan hilang bila aplikasi dihapus.",
   "phNutWeb": "Baca kebijakan privasi di web",
   "phNguon": "Gambar dan suara",
-  "phNguonND": "Suara dibuat oleh komputer (Vivibe, Google Gemini). Foto berstatus domain publik (CC0). Sebagian besar gambar adalah Microsoft Fluent Emoji dengan Lisensi MIT di bawah; sebagian digambar dengan AI.",
+  "phNguonND": "Suara dibuat oleh komputer (Vivibe, Google Gemini). Gambar realistis bukan foto, melainkan dibuat dengan AI (Google Gemini). Sebagian besar gambar adalah Microsoft Fluent Emoji dengan Lisensi MIT di bawah; sebagian digambar dengan AI.",
   "phHoi": "Minta orang dewasa menjawab untuk melanjutkan"
  },
  {
@@ -372,7 +372,7 @@
   "suuTap": "Koleksi",
   "cham": "Sentuh hadiah!",
   "hinhVe": "Kartun",
-  "hinhThat": "Foto",
+  "hinhThat": "Realistik",
   "nhac": "Muzik",
   "phuHuynh": "Ibu bapa: tekan & tahan",
   "chonTieng": "Pilih bahasa",
@@ -386,7 +386,7 @@
   "phRiengTuND": "Tiada iklan, tiada pembelian, tiada log masuk. Aplikasi ini tidak mengumpul atau menghantar sebarang maklumat. Pilihan anda dan haiwan yang telah ditemui hanya disimpan pada peranti ini dan akan hilang apabila aplikasi dipadam.",
   "phNutWeb": "Baca dasar privasi di web",
   "phNguon": "Gambar dan suara",
-  "phNguonND": "Suara dijana oleh komputer (Vivibe, Google Gemini). Foto berada dalam domain awam (CC0). Kebanyakan lukisan ialah Microsoft Fluent Emoji di bawah Lesen MIT di bawah; sebahagiannya dilukis dengan AI.",
+  "phNguonND": "Suara dijana oleh komputer (Vivibe, Google Gemini). Gambar realistik bukan foto, tetapi dihasilkan dengan AI (Google Gemini). Kebanyakan lukisan ialah Microsoft Fluent Emoji di bawah Lesen MIT di bawah; sebahagiannya dilukis dengan AI.",
   "phHoi": "Minta orang dewasa menjawab untuk meneruskan"
  },
  {
@@ -398,7 +398,7 @@
   "suuTap": "Koleksyon",
   "cham": "Pindutin ang regalo!",
   "hinhVe": "Drowing",
-  "hinhThat": "Litrato",
+  "hinhThat": "Makatotoo",
   "nhac": "Musika",
   "phuHuynh": "Magulang: pindutin nang matagal",
   "chonTieng": "Pumili ng wika",
@@ -412,7 +412,7 @@
   "phRiengTuND": "Walang ads, walang binibili, walang login. Hindi nangongolekta o nagpapadala ng anumang impormasyon ang app. Ang mga pinili mo at ang mga hayop na nakilala ng bata ay nasa device na ito lamang at mawawala kapag binura ang app.",
   "phNutWeb": "Basahin ang privacy policy sa web",
   "phNguon": "Mga larawan at boses",
-  "phNguonND": "Gawa ng computer ang mga boses (Vivibe, Google Gemini). Public domain (CC0) ang mga litrato. Karamihan sa mga drowing ay Microsoft Fluent Emoji sa ilalim ng MIT License sa ibaba; ang ilan ay iginuhit gamit ang AI.",
+  "phNguonND": "Gawa ng computer ang mga boses (Vivibe, Google Gemini). Hindi litrato ang mga larawang mukhang totoo; ginawa ang mga ito gamit ang AI (Google Gemini). Karamihan sa mga drowing ay Microsoft Fluent Emoji sa ilalim ng MIT License sa ibaba; ang ilan ay iginuhit gamit ang AI.",
   "phHoi": "Magpatulong sa nakatatanda para magpatuloy"
  },
  {
@@ -424,7 +424,7 @@
   "suuTap": "Hayvanlarım",
   "cham": "Hediyeye dokun!",
   "hinhVe": "Çizim",
-  "hinhThat": "Fotoğraf",
+  "hinhThat": "Gerçekçi",
   "nhac": "Müzik",
   "phuHuynh": "Ebeveyn: basılı tutun",
   "chonTieng": "Dil seç",
@@ -438,7 +438,7 @@
   "phRiengTuND": "Reklam yok, satın alma yok, giriş yok. Uygulama hiçbir bilgi toplamaz ve göndermez. Seçimleriniz ve tanışılan hayvanlar yalnızca bu cihazda saklanır ve uygulama silinince kaldırılır.",
   "phNutWeb": "Gizlilik politikasını web’de oku",
   "phNguon": "Resimler ve sesler",
-  "phNguonND": "Sesler bilgisayarla üretilmiştir (Vivibe, Google Gemini). Fotoğraflar kamu malıdır (CC0). Çizimlerin çoğu aşağıdaki MIT Lisansı kapsamındaki Microsoft Fluent Emoji’dir; bazıları yapay zekâ ile çizilmiştir.",
+  "phNguonND": "Sesler bilgisayarla üretilmiştir (Vivibe, Google Gemini). Gerçekçi resimler fotoğraf değildir, yapay zekâ ile oluşturulmuştur (Google Gemini). Çizimlerin çoğu aşağıdaki MIT Lisansı kapsamındaki Microsoft Fluent Emoji’dir; bazıları yapay zekâ ile çizilmiştir.",
   "phHoi": "Devam etmek için bir yetişkin yanıtlasın"
  },
  {
@@ -450,7 +450,7 @@
   "suuTap": "I miei animali",
   "cham": "Tocca il regalo!",
   "hinhVe": "Disegno",
-  "hinhThat": "Foto",
+  "hinhThat": "Realistico",
   "nhac": "Musica",
   "phuHuynh": "Genitori: tieni premuto",
   "chonTieng": "Scegli una lingua",
@@ -464,7 +464,7 @@
   "phRiengTuND": "Nessuna pubblicità, nessun acquisto, nessun accesso. L’app non raccoglie e non invia alcuna informazione. Le scelte e gli animali incontrati sono salvati solo su questo dispositivo e vengono eliminati insieme all’app.",
   "phNutWeb": "Leggi l’informativa sulla privacy sul web",
   "phNguon": "Immagini e voci",
-  "phNguonND": "Le voci sono generate al computer (Vivibe, Google Gemini). Le foto sono di pubblico dominio (CC0). La maggior parte dei disegni è Microsoft Fluent Emoji con la licenza MIT qui sotto; alcuni sono stati disegnati con l’IA.",
+  "phNguonND": "Le voci sono generate al computer (Vivibe, Google Gemini). Le immagini realistiche non sono foto: sono state create con l’IA (Google Gemini). La maggior parte dei disegni è Microsoft Fluent Emoji con la licenza MIT qui sotto; alcuni sono stati disegnati con l’IA.",
   "phHoi": "Chiedi a un adulto di rispondere per continuare"
  },
  {
@@ -476,7 +476,7 @@
   "suuTap": "Moje zwierzęta",
   "cham": "Dotknij prezentu!",
   "hinhVe": "Rysunek",
-  "hinhThat": "Zdjęcie",
+  "hinhThat": "Jak żywe",
   "nhac": "Muzyka",
   "phuHuynh": "Rodzice: przytrzymaj",
   "chonTieng": "Wybierz język",
@@ -490,7 +490,7 @@
   "phRiengTuND": "Bez reklam, bez zakupów, bez logowania. Aplikacja nie zbiera ani nie wysyła żadnych informacji. Ustawienia i poznane zwierzęta są zapisane tylko na tym urządzeniu i znikają po usunięciu aplikacji.",
   "phNutWeb": "Przeczytaj politykę prywatności w sieci",
   "phNguon": "Obrazki i głosy",
-  "phNguonND": "Głosy wygenerował komputer (Vivibe, Google Gemini). Zdjęcia należą do domeny publicznej (CC0). Większość rysunków to Microsoft Fluent Emoji na licencji MIT poniżej; niektóre narysowała sztuczna inteligencja.",
+  "phNguonND": "Głosy wygenerował komputer (Vivibe, Google Gemini). Realistyczne obrazki to nie zdjęcia, stworzyła je sztuczna inteligencja (Google Gemini). Większość rysunków to Microsoft Fluent Emoji na licencji MIT poniżej; niektóre narysowała sztuczna inteligencja.",
   "phHoi": "Poproś osobę dorosłą o odpowiedź, aby kontynuować"
  },
  {
@@ -502,7 +502,7 @@
   "suuTap": "Мої звірі",
   "cham": "Торкнись подарунка!",
   "hinhVe": "Малюнок",
-  "hinhThat": "Фото",
+  "hinhThat": "Як живі",
   "nhac": "Музика",
   "phuHuynh": "Батькам: утримуйте",
   "chonTieng": "Оберіть мову",
@@ -516,7 +516,7 @@
   "phRiengTuND": "Без реклами, покупок і входу. Застосунок не збирає й не надсилає жодної інформації. Налаштування та знайдені тварини зберігаються лише на цьому пристрої й зникають після видалення застосунку.",
   "phNutWeb": "Політика приватності на сайті",
   "phNguon": "Малюнки й голоси",
-  "phNguonND": "Голоси створено комп’ютером (Vivibe, Google Gemini). Фотографії є суспільним надбанням (CC0). Більшість малюнків — Microsoft Fluent Emoji за ліцензією MIT (нижче); деякі намальовано за допомогою ШІ.",
+  "phNguonND": "Голоси створено комп’ютером (Vivibe, Google Gemini). Реалістичні картинки — не фотографії, їх створено за допомогою ШІ (Google Gemini). Більшість малюнків — Microsoft Fluent Emoji за ліцензією MIT (нижче); деякі намальовано за допомогою ШІ.",
   "phHoi": "Попросіть дорослого відповісти, щоб продовжити"
  },
  {
@@ -528,7 +528,7 @@
   "suuTap": "Mijn dieren",
   "cham": "Tik op het cadeau!",
   "hinhVe": "Tekening",
-  "hinhThat": "Foto",
+  "hinhThat": "Realistisch",
   "nhac": "Muziek",
   "phuHuynh": "Ouders: ingedrukt houden",
   "chonTieng": "Kies een taal",
@@ -542,7 +542,7 @@
   "phRiengTuND": "Geen reclame, geen aankopen, geen account. De app verzamelt en verstuurt geen enkele informatie. Je keuzes en de ontdekte dieren worden alleen op dit apparaat bewaard en verdwijnen als je de app verwijdert.",
   "phNutWeb": "Lees het privacybeleid op het web",
   "phNguon": "Plaatjes en stemmen",
-  "phNguonND": "De stemmen zijn door een computer gemaakt (Vivibe, Google Gemini). De foto’s behoren tot het publieke domein (CC0). De meeste tekeningen zijn Microsoft Fluent Emoji onder de MIT-licentie hieronder; enkele zijn met AI getekend.",
+  "phNguonND": "De stemmen zijn door een computer gemaakt (Vivibe, Google Gemini). De realistische plaatjes zijn geen foto’s, maar gemaakt met AI (Google Gemini). De meeste tekeningen zijn Microsoft Fluent Emoji onder de MIT-licentie hieronder; enkele zijn met AI getekend.",
   "phHoi": "Vraag een volwassene om te antwoorden"
  },
  {
@@ -554,7 +554,7 @@
   "suuTap": "Mina djur",
   "cham": "Tryck på presenten!",
   "hinhVe": "Bild",
-  "hinhThat": "Foto",
+  "hinhThat": "Verklig",
   "nhac": "Musik",
   "phuHuynh": "Föräldrar: håll intryckt",
   "chonTieng": "Välj språk",
@@ -568,7 +568,7 @@
   "phRiengTuND": "Ingen reklam, inga köp, ingen inloggning. Appen samlar inte in och skickar inte någon information. Dina val och de djur barnet har mött sparas bara på den här enheten och försvinner när appen raderas.",
   "phNutWeb": "Läs integritetspolicyn på webben",
   "phNguon": "Bilder och röster",
-  "phNguonND": "Rösterna är datorgenererade (Vivibe, Google Gemini). Fotona är fria från upphovsrätt (CC0). De flesta teckningar är Microsoft Fluent Emoji under MIT-licensen nedan; några är ritade med AI.",
+  "phNguonND": "Rösterna är datorgenererade (Vivibe, Google Gemini). De verklighetstrogna bilderna är inte foton, de är skapade med AI (Google Gemini). De flesta teckningar är Microsoft Fluent Emoji under MIT-licensen nedan; några är ritade med AI.",
   "phHoi": "Be en vuxen svara för att fortsätta"
  },
  {
@@ -580,7 +580,7 @@
   "suuTap": "Τα ζώα μου",
   "cham": "Άγγιξε το δώρο!",
   "hinhVe": "Σκίτσο",
-  "hinhThat": "Φωτογραφία",
+  "hinhThat": "Ρεαλιστικά",
   "nhac": "Μουσική",
   "phuHuynh": "Γονείς: πατήστε παρατεταμένα",
   "chonTieng": "Διάλεξε γλώσσα",
@@ -594,7 +594,7 @@
   "phRiengTuND": "Χωρίς διαφημίσεις, αγορές ή σύνδεση. Η εφαρμογή δεν συλλέγει και δεν στέλνει καμία πληροφορία. Οι επιλογές σας και τα ζώα που γνώρισε το παιδί αποθηκεύονται μόνο σε αυτή τη συσκευή και διαγράφονται μαζί με την εφαρμογή.",
   "phNutWeb": "Διαβάστε την πολιτική απορρήτου στον ιστό",
   "phNguon": "Εικόνες και φωνές",
-  "phNguonND": "Οι φωνές δημιουργήθηκαν από υπολογιστή (Vivibe, Google Gemini). Οι φωτογραφίες είναι κοινό κτήμα (CC0). Τα περισσότερα σκίτσα είναι Microsoft Fluent Emoji με την άδεια MIT παρακάτω· μερικά σχεδιάστηκαν με τεχνητή νοημοσύνη.",
+  "phNguonND": "Οι φωνές δημιουργήθηκαν από υπολογιστή (Vivibe, Google Gemini). Οι ρεαλιστικές εικόνες δεν είναι φωτογραφίες, δημιουργήθηκαν με τεχνητή νοημοσύνη (Google Gemini). Τα περισσότερα σκίτσα είναι Microsoft Fluent Emoji με την άδεια MIT παρακάτω· μερικά σχεδιάστηκαν με τεχνητή νοημοσύνη.",
   "phHoi": "Ζητήστε από έναν ενήλικα να απαντήσει"
  },
  {
@@ -606,7 +606,7 @@
   "suuTap": "Animalele mele",
   "cham": "Atinge cadoul!",
   "hinhVe": "Desen",
-  "hinhThat": "Fotografie",
+  "hinhThat": "Realist",
   "nhac": "Muzică",
   "phuHuynh": "Părinți: țineți apăsat",
   "chonTieng": "Alege limba",
@@ -620,7 +620,7 @@
   "phRiengTuND": "Fără reclame, fără cumpărături, fără autentificare. Aplicația nu colectează și nu trimite nicio informație. Opțiunile și animalele întâlnite sunt salvate doar pe acest dispozitiv și se șterg odată cu aplicația.",
   "phNutWeb": "Citiți politica de confidențialitate pe web",
   "phNguon": "Imagini și voci",
-  "phNguonND": "Vocile sunt generate de computer (Vivibe, Google Gemini). Fotografiile sunt în domeniul public (CC0). Majoritatea desenelor sunt Microsoft Fluent Emoji, sub licența MIT de mai jos; unele au fost desenate cu AI.",
+  "phNguonND": "Vocile sunt generate de computer (Vivibe, Google Gemini). Imaginile realiste nu sunt fotografii, ci au fost create cu AI (Google Gemini). Majoritatea desenelor sunt Microsoft Fluent Emoji, sub licența MIT de mai jos; unele au fost desenate cu AI.",
   "phHoi": "Rugați un adult să răspundă pentru a continua"
  },
  {
@@ -632,7 +632,7 @@
   "suuTap": "Moje zvířátka",
   "cham": "Ťukni na dárek!",
   "hinhVe": "Kresba",
-  "hinhThat": "Fotka",
+  "hinhThat": "Jako živé",
   "nhac": "Hudba",
   "phuHuynh": "Rodiče: podržte",
   "chonTieng": "Vyber jazyk",
@@ -646,7 +646,7 @@
   "phRiengTuND": "Bez reklam, bez nákupů, bez přihlášení. Aplikace neshromažďuje ani neodesílá žádné informace. Vaše volby a poznaná zvířátka se ukládají jen v tomto zařízení a po smazání aplikace zmizí.",
   "phNutWeb": "Přečíst zásady ochrany soukromí na webu",
   "phNguon": "Obrázky a hlasy",
-  "phNguonND": "Hlasy vytvořil počítač (Vivibe, Google Gemini). Fotografie jsou volná díla (CC0). Většina kreseb je Microsoft Fluent Emoji pod níže uvedenou licencí MIT; některé nakreslila umělá inteligence.",
+  "phNguonND": "Hlasy vytvořil počítač (Vivibe, Google Gemini). Realistické obrázky nejsou fotografie, vytvořila je umělá inteligence (Google Gemini). Většina kreseb je Microsoft Fluent Emoji pod níže uvedenou licencí MIT; některé nakreslila umělá inteligence.",
   "phHoi": "Požádejte dospělého o odpověď"
  }
 ]

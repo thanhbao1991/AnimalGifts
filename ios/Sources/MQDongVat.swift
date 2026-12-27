@@ -2,7 +2,7 @@ import Foundation
 
 // Animal Gifts ("Bé mở quà") — app miễn phí cho các bé trên toàn thế giới, tên app chỉ dùng tiếng Anh (tách từ mini app trong AppQuanLyIOS, 27/12/2026). Mở hộp quà gặp con vật, nghe tên bằng
 // 25 thứ tiếng. KHÔNG gọi mạng, không thu thập gì, không quảng cáo. Mọi tên bắt đầu bằng MQ.
-// Nguồn: hình vẽ Fluent Emoji (MIT, MQGiayPhepFluentEmoji.txt phải đi kèm); hình thật CC0/phạm vi công cộng; giọng 5 tiếng
+// Nguồn: hình vẽ Fluent Emoji (MIT, MQGiayPhepFluentEmoji.txt phải đi kèm); hình "giống thật" vẽ bằng Gemini (không phải ảnh chụp — ghi rõ ở trang phụ huynh); giọng 5 tiếng
 // đầu của Vivibe (điều khoản 3.6 cho đóng gói vào app), 20 tiếng sau của Gemini TTS (tools/giong); nhạc tự tổng hợp. Thêm con/tiếng: D:\Code\scripts\be-mo-qua (README).
 
 /// Một thứ tiếng: giọng đọc + chữ trên màn hình. Danh sách ở chung/MQChu.json (tools/tao_chu.py), dùng chung với bản Android.
@@ -51,7 +51,7 @@ struct MQDongVat: Decodable, Equatable, Identifiable {
     /// Mã, cũng là tên ảnh ("MQ_" hình vẽ, "MQT_" hình thật) và tên file tiếng ("mq_<tiếng>_<mã>.m4a").
     let id: String
     private let tenTheoTieng: [String: String]
-    /// Có ảnh chụp thật không (khủng long thì không).
+    /// Có hình "giống thật" không (hiện con nào cũng có).
     let that: Bool
 
     private enum CodingKeys: String, CodingKey {

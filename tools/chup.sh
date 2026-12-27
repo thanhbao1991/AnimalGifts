@@ -14,7 +14,10 @@ DU=$(python3 -c "import json;print('('+','.join(x['id'] for x in json.load(open(
 bat() { U=$(xcrun simctl create thu "$1" "$2"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; xcrun simctl install "$U" "$APP"; }
 # chup <tên file> <tham số app…>
 chup() { local f=$1; shift; xcrun simctl terminate "$U" $B 2>/dev/null || true
-  xcrun simctl launch "$U" $B "$@" >/dev/null; sleep 4; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null; }
+  xcrun simctl launch "$U" $B "$@" >/dev/null
+  # Máy ảo trên runner Intel có khi 10–20 giây mới vẽ xong; màn trống nén còn rất nhỏ → chụp lại tới khi đủ to.
+  for _ in $(seq 20); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break; done
+  sleep 1; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; }
 man() { local n=$1 t=$2; local c=(-mq.daChonNgu YES -mq.ngu "$n" -mq.nhac NO -mq.daMo "$DU" -mq.sao 12)
   chup "$t$n-1" "${c[@]}" -mq.tab moQua -mq.hinhThat NO -chupCon su_tu
   chup "$t$n-2" "${c[@]}" -mq.tab moQua -mq.hinhThat YES -chupCon ho
