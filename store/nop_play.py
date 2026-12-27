@@ -31,9 +31,12 @@ def day_anh(e, tieng, loai, tep):
 
 
 def ho_so(thu_muc):
+    # Email liên hệ công khai: lấy đúng email đang ghi ở app Đenn Coffee (chủ quán đồng ý 27/12/2026).
+    cu = p.BASE.replace(GOI, "com.denncoffee.appdathang"); ec = p.call("POST", f"{cu}/edits", {})["id"]
+    email = p.call("GET", f"{cu}/edits/{ec}/details")["contactEmail"]; p.call("DELETE", f"{cu}/edits/{ec}")
     e = p.edit()
-    p.call("PUT", f"/edits/{e}/details", {"defaultLanguage": "en-US", "contactWebsite": "https://api.denncoffee.com/support/animal-gifts.html",
-                                          "contactEmail": p.call("GET", f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{GOI}/edits/{e}/details").get("contactEmail")})
+    p.call("PUT", f"/edits/{e}/details", {"defaultLanguage": "en-US", "contactEmail": email,
+                                          "contactWebsite": "https://api.denncoffee.com/support/animal-gifts.html"})
     for ma, x in CHU.items():
         t = x["play"]
         p.call("PUT", f"/edits/{e}/listings/{t}", {"language": t, "title": x["ten"], "shortDescription": x["ngan"], "fullDescription": x["moTa"]})
