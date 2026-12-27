@@ -17,13 +17,13 @@ bat() { U=$(xcrun simctl create thu "$1" "$2"); xcrun simctl boot "$U"; xcrun si
 chup() { local f=$1; shift
   # Máy ảo trên runner Intel có khi 10–20 giây mới vẽ xong; màn trống nén còn rất nhỏ → chụp lại tới khi đủ to, lâu quá thì mở lại app.
   for _ in 1 2 3 4; do
-    xcrun simctl terminate "$U" $B 2>/dev/null || true; xcrun simctl launch "$U" $B "$@" >/dev/null
-    for _ in $(seq 15); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break 2; done
+    xcrun simctl terminate "$U" $B 2>/dev/null || true; xcrun simctl launch "$U" $B "$@" >/dev/null || true
+    for _ in $(seq 15); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1 || continue; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break 2; done
     echo "MÀN TRỐNG quá 30 giây: $f — mở lại"
   done
   # Đố bé: câu hỏi hiện sau màn chừng một giây (máy ảo chậm gấp mấy lần) → chờ lâu hơn.
   case "$*" in *doBe*) sleep 6;; *) sleep 1;; esac
-  xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; }
+  xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1 || true; }
 man() { local n=$1 t=$2; local c=(-mq.daChonNgu YES -mq.ngu "$n" -mq.nhac "$NHAC" -mq.daMo "$DU" -mq.sao 12)
   chup "$t$n-1" "${c[@]}" -mq.tab moQua -mq.hinhThat NO -chupCon su_tu
   chup "$t$n-2" "${c[@]}" -mq.tab moQua -mq.hinhThat YES -chupCon ho

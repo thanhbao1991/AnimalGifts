@@ -20,6 +20,10 @@ on:
         description: "Chỉ chụp các tiếng này, vd: en ja (trống = đủ)"
         type: string
         default: ""
+      may:
+        description: "Chụp trên máy nào"
+        type: string
+        default: '["iphone","ipad"]'
       do_treo:
         description: "CHỈ đo tắt/mở app liên tục xem có đứng màn không"
         type: boolean
@@ -52,7 +56,7 @@ jobs:
           path: ios/anh
 
   test:
-    if: ${{ !inputs.do_treo }}
+    if: ${{ !inputs.do_treo && !inputs.chup }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -66,12 +70,12 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -60
 
   chup:
-    if: ${{ !inputs.do_treo }}
+    if: ${{ github.event_name == 'push' || inputs.chup }}
     runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:
-        may: [iphone, ipad]
+        may: ${{ fromJSON(inputs.may || '["iphone","ipad"]') }}
     steps:
       - uses: actions/checkout@v7
       - name: Chọn Xcode 26 + XcodeGen
@@ -81,6 +85,7 @@ jobs:
           TIENG: ${{ inputs.tieng }}
         run: bash ../tools/chup.sh ${{ matrix.may }} ${{ inputs.chup && 'store' || 'nhanh' }}
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: anh-${{ matrix.may }}
           path: ios/anh
