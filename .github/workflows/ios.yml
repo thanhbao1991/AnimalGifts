@@ -69,6 +69,27 @@ jobs:
           xcodebuild test -project AnimalGifts.xcodeproj -scheme AnimalGifts -destination "id=$UDID" \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -60
 
+  # Chạm thật trên máy ảo, có ảnh từng bước.
+  cham:
+    if: ${{ !inputs.do_treo && !inputs.chup }}
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - name: Chọn Xcode 26 + XcodeGen
+        run: bash ../tools/ci_chuan_bi.sh
+      - name: Chạm thử
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/cham
+          UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone [0-9]+ \(' | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          xcodebuild test -project AnimalGifts.xcodeproj -scheme ChamThu -destination "id=$UDID" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | grep -vE '^ +(cd|export|builtin|/Applications)' | tail -200
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cham
+          path: /tmp/cham
+
   chup:
     if: ${{ github.event_name == 'push' || inputs.chup }}
     runs-on: macos-15-intel

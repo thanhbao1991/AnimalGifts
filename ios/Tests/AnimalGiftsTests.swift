@@ -1,5 +1,6 @@
 import XCTest
 import UIKit
+import SwiftUI
 @testable import AnimalGifts
 
 /// Con nào cũng đủ ảnh, tên và giọng đọc cả 25 tiếng; bốc hết túi mới lặp; câu đố luôn có đáp án.
@@ -81,5 +82,29 @@ final class AnimalGiftsTests: XCTestCase {
         XCTAssertEqual(MQNgu.hangCo([], chon: "th"), ["th", "en", "zh", "es"])
         XCTAssertEqual(MQNgu.hangCo(["th", "en", "zh", "es"], chon: "zh"), ["th", "en", "zh", "es"])
         XCTAssertEqual(MQNgu.hangCo(["th", "en", "zh", "es"], chon: "ko"), ["ko", "th", "en", "zh"])
+    }
+
+    /// Chạm một lần mở, một lần nữa đóng, chỗ nào trên màn cũng vậy. Mỗi lần mở là thêm một con vào bộ sưu tập nên đếm được.
+    @MainActor
+    func testChamMotLanMoMotLanDong() async throws {
+        UserDefaults.standard.removeObject(forKey: "mq.daMo")
+        let kho = MQKho(), khung = CGRect(x: 0, y: 0, width: 390, height: 600)
+        let w = UIWindow(frame: khung)
+        w.rootViewController = UIHostingController(rootView: MQMoQuaView(ngu: .theo("en"), that: false).environmentObject(kho).environmentObject(MQAm()))
+        w.makeKeyAndVisible()
+        func nghi(_ giay: Double) async throws { try await Task.sleep(nanoseconds: UInt64(giay * 1_000_000_000)) }
+        func cham(_ x: CGFloat, _ y: CGFloat) { w.hitTest(CGPoint(x: x, y: y), with: nil)?.touchesBegan([], with: nil) }
+        try await nghi(1)
+        var lan = 0
+        for (x, y) in [(195, 480), (195, 300), (290, 150), (10, 300)] as [(CGFloat, CGFloat)] {
+            cham(x, y)
+            lan += 1
+            XCTAssertEqual(kho.daMo.count, lan, "Chạm (\(x), \(y)) không mở")
+            cham(x, y)                                        // đập dồn ngay sau đó: bỏ qua
+            try await nghi(1.5)
+            cham(x, y)                                        // đóng: không thêm con nào
+            XCTAssertEqual(kho.daMo.count, lan, "Chạm (\(x), \(y)) không đóng")
+            try await nghi(1)
+        }
     }
 }

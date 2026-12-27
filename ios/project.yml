@@ -70,6 +70,12 @@ schemes:
       targets:
         AnimalGifts: all
         AnimalGiftsTests: [test]
+    test:
+      targets: [AnimalGiftsTests]
+  ChamThu:
+    build:
+      targets:
+        AnimalGifts: all
         AnimalGiftsUITests: [test]
     test:
-      targets: [AnimalGiftsTests, AnimalGiftsUITests]
+      targets: [AnimalGiftsUITests]
