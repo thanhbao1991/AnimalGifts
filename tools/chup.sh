@@ -2,7 +2,7 @@
 # Chụp màn hình trên máy ảo, chạy trong ios/: chup.sh iphone|ipad nhanh|store → ios/anh/<tiếng>-<n>-<tên>.png
 # store: 5 ảnh cho mỗi tiếng ở TIENG; nhanh: đủ các màn, một tiếng, thêm máy đời cũ nhất có sẵn.
 set -euo pipefail
-MAY=$1; KIEU=$2; B=com.denncoffee.animalgifts; mkdir -p anh
+MAY=$1; KIEU=$2; NHAC=NO; [ "$KIEU" = store ] && NHAC=YES; B=com.denncoffee.animalgifts; mkdir -p anh
 xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -iE 'iPhone (17 Pro Max|16 Pro Max|SE)|iPad Pro 13' || true
 RT=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-26-[0-9]+' | sort -V | tail -1)
 if [ "$MAY" = iphone ]; then LOAI=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPhone-1[67]-Pro-Max' | sort -V | tail -1)
@@ -17,11 +17,13 @@ chup() { local f=$1; shift; xcrun simctl terminate "$U" $B 2>/dev/null || true
   xcrun simctl launch "$U" $B "$@" >/dev/null
   # Máy ảo trên runner Intel có khi 10–20 giây mới vẽ xong; màn trống nén còn rất nhỏ → chụp lại tới khi đủ to.
   for _ in $(seq 20); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break; done
-  sleep 1; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; }
-man() { local n=$1 t=$2; local c=(-mq.daChonNgu YES -mq.ngu "$n" -mq.nhac NO -mq.daMo "$DU" -mq.sao 12)
+  # Đố bé: câu hỏi hiện sau màn chừng một giây (máy ảo chậm gấp mấy lần) → chờ lâu hơn.
+  case "$*" in *doBe*) sleep 6;; *) sleep 1;; esac
+  xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; }
+man() { local n=$1 t=$2; local c=(-mq.daChonNgu YES -mq.ngu "$n" -mq.nhac "$NHAC" -mq.daMo "$DU" -mq.sao 12)
   chup "$t$n-1" "${c[@]}" -mq.tab moQua -mq.hinhThat NO -chupCon su_tu
   chup "$t$n-2" "${c[@]}" -mq.tab moQua -mq.hinhThat YES -chupCon ho
-  chup "$t$n-3" "${c[@]}" -mq.tab doBe -mq.hinhThat NO
+  chup "$t$n-3" "${c[@]}" -mq.tab doBe -mq.hinhThat YES
   chup "$t$n-4" "${c[@]}" -mq.tab suuTap -mq.hinhThat NO
   chup "$t$n-5" -mq.ngu "$n" -mq.nhac NO; }
 bat "$LOAI" "$RT"

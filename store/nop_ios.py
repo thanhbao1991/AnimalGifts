@@ -89,7 +89,7 @@ def ho_so():
         "Animal Gifts is made for children aged 5 and under. It needs no sign-in and no network connection.\n"
         "- Tap the gift box to open it, tap the animal to hear its name again, tap the box to close it.\n"
         "- The gifts are free and unlimited; nothing can be bought.\n"
-        "- For parents: press and hold the lock button (top right) for one second. The only external link (our privacy policy) is there, behind a multiplication question.\n"
+        "- For parents: press and hold the round info button (top right) for one second. The only external link (our privacy policy) is there, behind a multiplication question.\n"
         "- The realistic pictures are AI-generated and the voices are synthesized; both are bundled with the app and described on the parents page."))
     cu = goi("GET", f"/v1/appStoreVersions/{v}/appStoreReviewDetail", bo_qua=(404,))
     if cu and cu.get("data"): sua("appStoreReviewDetails", cu["data"]["id"], **ghi)

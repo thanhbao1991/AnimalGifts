@@ -87,7 +87,7 @@ struct MQManChinh: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            thanhTren
+            thanhTren.zIndex(1)   // tia sáng của màn mở quà toả ra ngoài khung, nằm dưới các nút
             Group {
                 switch tab {
                 case .moQua: MQMoQuaView(ngu: ngu, that: hinhThat, moSan: moSan)
@@ -262,7 +262,7 @@ struct MQChonNguView: View {
                 .minimumScaleFactor(0.6)
                 .padding(.horizontal, 16)
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 138 * MQ.k), spacing: 12)], spacing: 12) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: MQ.k > 1 ? 270 : 138), spacing: 12)], spacing: 12) {
                     ForEach(ds) { n in nut(n) }
                 }
                 .padding(.horizontal, 16)
@@ -283,7 +283,7 @@ struct MQChonNguView: View {
                     .foregroundStyle(Color.black.opacity(0.8))
                     .lineLimit(1)
                     .minimumScaleFactor(0.55)
-                Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 12 * MQ.k)
             .frame(height: 58 * MQ.k)
