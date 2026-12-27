@@ -12,7 +12,7 @@ không mua hàng, không thu thập dữ liệu. iOS 15+, Android 5+. Bundle/pac
 | `tools/` | Icon, chữ, cắt + kiểm giọng, chụp màn hình |
 
 ## Luật nội dung
-- Con nào cũng thấy đủ cả thân; chỉ đọc TÊN con vật; chạm con vật = đọc lại; chạm hộp, chạm nắp đang mở, hoặc vuốt lên/xuống = đóng.
+- Con nào cũng thấy đủ cả thân; chỉ đọc TÊN con vật; chạm một lần = mở, chạm một lần nữa = đóng, chạm đâu trên màn cũng được (iOS).
 - Từ 27/12/2026 chỉ sửa bản iOS, bản Android để nguyên (chủ quán).
 - Tên app chỉ dùng tiếng Anh. Lần đầu mở app mời chọn tiếng; mọi lựa chọn nhớ cho lần sau.
 - Thêm tiếng: `tools/giong/` thu 60 tên → `chung/am`, thêm vào hai file JSON + cờ + `project.yml` + `store/mo_ta.py`; test hai bản kiểm đủ file.

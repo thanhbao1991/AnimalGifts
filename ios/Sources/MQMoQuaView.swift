@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// Tab Mở quà: chạm hộp → nắp bay, con vật nhảy từ trong hộp lên, đọc tên. Chạm con vật → đọc lại; chạm hộp, chạm nắp đang mở, hoặc
-/// vuốt lên/xuống → đóng lại, lắc chờ lượt mới (chủ quán 27/12/2026; trước đó tự đóng sau 5 giây).
+/// Tab Mở quà: chạm một lần → nắp bay, con vật nhảy từ trong hộp lên, đọc tên; chạm một lần nữa → đóng lại, lắc chờ lượt mới. Chạm đâu
+/// trên màn cũng được, không chia vùng (chủ quán 27/12/2026: "đơn giản hơn").
 /// Hộp mở tách 3 lớp nắp / thân / mặt trước để con vật chui từ TRONG hộp ra.
 struct MQMoQuaView: View {
     let ngu: MQNgu
@@ -15,7 +15,6 @@ struct MQMoQuaView: View {
     @State private var daMo = false
     @State private var luot = 0
     @State private var khoaCham = false
-    @State private var nhun = false
 
     var body: some View {
         GeometryReader { geo in
@@ -42,7 +41,7 @@ struct MQMoQuaView: View {
                 MQPhaoGiay(luot: luot)
             }
             .frame(width: geo.size.width, height: geo.size.height)
-            .overlay(vungCham(geo.size, rong))
+            .overlay(MQVungCham(cham: cham).accessibilityHidden(true))
         }
         .onChange(of: ngu) { n in
             // Đang mở mà đổi cờ: nghe ngay tên con này bằng tiếng vừa chọn.
@@ -77,7 +76,7 @@ struct MQMoQuaView: View {
             if let con {
                 MQHinh(con: con, that: that, co: rong * 0.76)
                     .shadow(color: Color.black.opacity(0.22), radius: 7, x: 0, y: 4)
-                    .scaleEffect(daMo ? (nhun ? 1.1 : 1) : 0.25, anchor: .bottom)
+                    .scaleEffect(daMo ? 1 : 0.25, anchor: .bottom)
                     .offset(y: daMo ? -caoThan * 0.79 : -caoThan * 0.1)
                     .opacity(daMo ? 1 : 0)
             }
@@ -102,45 +101,20 @@ struct MQMoQuaView: View {
         .accessibilityElement()
         .accessibilityLabel(daMo ? (con?.ten(ngu) ?? "") : ngu.cham)
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { chamConVat() }
-        .accessibilityAction(named: Text(daMo ? ngu.dongHop : ngu.cham)) { chamHop() }
+        .accessibilityHint(daMo ? ngu.dongHop : "")
+        .accessibilityAction { cham() }
     }
 
-    private func vungCham(_ khung: CGSize, _ rong: CGFloat) -> some View {
-        Color.clear.contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 0).onEnded { g in
-                switch MQCham.doc(tu: g.startLocation, den: g.location, khung: khung, rong: rong) {
-                case .conVat: chamConVat()
-                case .hop: chamHop()
-                case .vuotDoc: if daMo { chamHop() }
-                case .boQua: break
-                }
-            })
-            .accessibilityHidden(true)
-    }
-
-    private func chamHop() {
+    private func cham() {
         // Bé hay đập liên tục: bỏ qua các lần chạm dồn trong lúc hộp đang bật ra/đóng lại.
         guard !khoaCham else { return }
         if daMo { dong() } else { mo() }
     }
 
-    private func chamConVat() {
-        guard daMo else { return chamHop() }
-        guard !khoaCham, let con else { return }
-        khoa(0.6)
-        am.doc(con, ngu)
-        withAnimation(.easeOut(duration: 0.12)) { nhun = true }
-        Task {
-            try? await Task.sleep(nanoseconds: 130_000_000)
-            withAnimation(.interpolatingSpring(stiffness: 220, damping: 8)) { nhun = false }
-        }
-    }
-
     private func mo() {
         guard let moi = tui.boc(that: that) else { return }
-        // Khoá đủ lâu để bé nghe trọn tên rồi mới đóng được hộp.
-        khoa(1.7)
+        // Vừa đủ để con vật nhảy ra và bắt đầu đọc tên; đóng sớm hơn nữa thì tên vẫn đọc nốt.
+        khoa(1)
         con = moi
         kho.them(moi)
         luot += 1
@@ -164,18 +138,20 @@ struct MQMoQuaView: View {
     }
 }
 
-/// Ngón tay bé vừa làm gì trên màn Mở quà.
-enum MQCham: Equatable {
-    case conVat, hop, vuotDoc, boQua
+/// Ăn ngay lúc ngón tay vừa đặt xuống — bé hay chạm rồi rê tay hoặc tì cả bàn tay, `onTapGesture` bỏ sót những lần đó.
+private struct MQVungCham: UIViewRepresentable {
+    let cham: () -> Void
 
-    /// Từ miệng hộp trở xuống là hộp, phía trên là con vật — chia cả màn làm hai cho ngón tay bé dễ trúng; riêng góc cái nắp đang bay
-    /// cũng tính là hộp. `khung` = cả vùng chạm, `rong` = bề ngang hộp; các tỉ lệ khớp vị trí vẽ trong `MQMoQuaView.hop`.
-    static func doc(tu: CGPoint, den: CGPoint, khung: CGSize, rong: CGFloat) -> MQCham {
-        let ngang = abs(den.x - tu.x), doc = abs(den.y - tu.y)
-        if max(ngang, doc) >= 40 { return doc > ngang ? .vuotDoc : .boQua }
-        let day = (khung.height + 74 * MQ.k + rong * 1.52) / 2
-        if tu.y >= day - rong * 447 / 823 * 0.74 { return .hop }
-        let nap = CGRect(x: khung.width / 2 - rong * 0.04, y: day - rong * 1.56, width: rong * 0.74, height: rong * 0.46)
-        return nap.contains(tu) ? .hop : .conVat
+    func makeUIView(context: Context) -> Vung {
+        let v = Vung()
+        v.isMultipleTouchEnabled = true
+        return v
+    }
+
+    func updateUIView(_ v: Vung, context: Context) { v.cham = cham }
+
+    final class Vung: UIView {
+        var cham: () -> Void = {}
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { cham() }
     }
 }

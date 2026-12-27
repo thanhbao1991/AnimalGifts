@@ -82,20 +82,4 @@ final class AnimalGiftsTests: XCTestCase {
         XCTAssertEqual(MQNgu.hangCo(["th", "en", "zh", "es"], chon: "zh"), ["th", "en", "zh", "es"])
         XCTAssertEqual(MQNgu.hangCo(["th", "en", "zh", "es"], chon: "ko"), ["ko", "th", "en", "zh"])
     }
-
-    func testChamNapHoacVuotDocThiDongHop() {
-        let khung = CGSize(width: 400, height: 600), rong: CGFloat = 300
-        let day = (khung.height + 74 * MQ.k + rong * 1.52) / 2
-        func cham(_ x: CGFloat, _ y: CGFloat, keo: CGSize = .zero) -> MQCham {
-            .doc(tu: CGPoint(x: x, y: y), den: CGPoint(x: x + keo.width, y: y + keo.height), khung: khung, rong: rong)
-        }
-        XCTAssertEqual(cham(200, day - 60), .hop)                                   // thân hộp
-        XCTAssertEqual(cham(200 + rong * 0.27, day - rong * 1.32), .hop)            // giữa cái nắp đang bay
-        XCTAssertEqual(cham(200, day - rong * 0.8), .conVat)                        // giữa con vật
-        XCTAssertEqual(cham(200 - rong * 0.3, day - rong * 1.32), .conVat)          // bên kia nắp
-        XCTAssertEqual(cham(200, day - rong * 0.8, keo: CGSize(width: 6, height: 12)), .conVat)   // tay bé rê nhẹ vẫn là chạm
-        XCTAssertEqual(cham(200, day - rong * 0.8, keo: CGSize(width: 10, height: -90)), .vuotDoc)
-        XCTAssertEqual(cham(200, day - rong * 0.8, keo: CGSize(width: 10, height: 90)), .vuotDoc)
-        XCTAssertEqual(cham(200, day - rong * 0.8, keo: CGSize(width: 90, height: 10)), .boQua)
-    }
 }

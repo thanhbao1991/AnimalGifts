@@ -53,11 +53,23 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.denncoffee.animalgifts.tests
         GENERATE_INFOPLIST_FILE: YES
+  AnimalGiftsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: AnimalGifts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.denncoffee.animalgifts.uitests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   AnimalGifts:
     build:
       targets:
         AnimalGifts: all
         AnimalGiftsTests: [test]
+        AnimalGiftsUITests: [test]
     test:
-      targets: [AnimalGiftsTests]
+      targets: [AnimalGiftsTests, AnimalGiftsUITests]
