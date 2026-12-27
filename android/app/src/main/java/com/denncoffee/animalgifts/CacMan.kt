@@ -2,6 +2,8 @@ package com.denncoffee.animalgifts
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -162,12 +164,14 @@ class DoBeView(private val app: MainActivity) : FrameLayout(app) {
     }
 }
 
-/** Tab Sưu tập: các con bé đã mở được; chạm để nghe lại tên. Con chưa gặp hiện hộp quà mờ. */
+/** Tab Sưu tập: các con bé đã mở được; chạm để nghe lại tên. Con chưa gặp vẫn hiện hình con đó nhưng tối đi, giữ nguyên dáng cho bé đoán. */
 @SuppressLint("ViewConstructor")
 class SuuTapView(private val app: MainActivity) : LinearLayout(app) {
     private val ve = app.ve
     private val dem = ChuTo(app, ve, 28f)
     private val luoi = GridView(app)
+
+    private val toi = ColorMatrixColorFilter(ColorMatrix().apply { setScale(0.22f, 0.22f, 0.22f, 1f) })
 
     private class O(val khung: LinearLayout, val hinh: ImageView, val ten: TextView)
 
@@ -181,8 +185,8 @@ class SuuTapView(private val app: MainActivity) : LinearLayout(app) {
             val c = app.d.con[i]
             val co = c.id in app.daMo
             o.khung.background = ve.nenBo(Ve.trang(if (co) 0.75f else 0.35f), ve.dp(20).toFloat())
-            o.hinh.setImageBitmap(ve.anh(if (co) c.anh(app.hinhThat) else "hinh/hop_dong.webp", ve.dk(80)))
-            o.hinh.alpha = if (co) 1f else 0.3f
+            o.hinh.setImageBitmap(ve.anh(c.anh(app.hinhThat), ve.dk(80)))
+            o.hinh.colorFilter = if (co) null else toi
             o.ten.text = if (co) c.ten(app.ngu) else "?"
             o.ten.setTextColor(if (co) Ve.DO_ else Color.GRAY)
             return o.khung

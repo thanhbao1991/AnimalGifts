@@ -52,7 +52,8 @@ struct MQDoBeView: View {
                 MQPhaoGiay(luot: luotDung)
             }
         }
-        .onAppear { if cau == nil { cauMoi(tre: 0.3) } }
+        // `dung`: rời màn ngay sau khi trả lời đúng thì hẹn ra câu mới đã bị huỷ → quay lại phải tự ra câu mới, không thì đứng câu.
+        .onAppear { if cau == nil || dung { cauMoi(tre: 0.3) } }
         .onChange(of: ngu) { n in if let cau, !dung { am.doc(cau.dap, n) } }
         .onChange(of: that) { _ in cauMoi(tre: 0.2) }
         .onDisappear { henCau?.cancel() }

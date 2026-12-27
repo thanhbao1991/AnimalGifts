@@ -145,7 +145,7 @@ struct MQManChinh: View {
         Button(action: lam) {
             HStack(spacing: 5) {
                 Image(systemName: icon).font(.system(size: 14 * MQ.k, weight: .bold))
-                Text(chu).font(.system(size: 14 * MQ.k, weight: .bold, design: .rounded)).lineLimit(1)
+                Text(chu).font(.system(size: 14 * MQ.k, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
             }
             .foregroundStyle(MQ.do_)
             .padding(.horizontal, 12 * MQ.k)

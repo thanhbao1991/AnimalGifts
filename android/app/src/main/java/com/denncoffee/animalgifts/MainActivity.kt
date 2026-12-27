@@ -92,6 +92,7 @@ class MainActivity : Activity() {
         x.getString("ngu")?.let { e.putString("ngu", it).putString("hangCo", "") }
         for (k in listOf("daChonNgu", "hinhThat", "nhac")) if (x.containsKey(k)) e.putBoolean(k, x.getBoolean(k))
         for (k in listOf("tab", "sao")) if (x.containsKey(k)) e.putInt(k, x.getInt(k))
+        x.getString("daGap")?.let { e.putStringSet("daMo", it.split(",").toSet()) }
         if (x.getBoolean("du")) e.putStringSet("daMo", d.con.map { it.id }.toSet())
         e.commit()
     }
