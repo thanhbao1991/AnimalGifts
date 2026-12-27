@@ -1,0 +1,63 @@
+name: AnimalGifts
+options:
+  bundleIdPrefix: com.denncoffee
+  developmentLanguage: en
+  # iOS 15 = mọi iPhone từ 6s / SE đời đầu (2015), iPad Air 2 / mini 4 trở lên. iOS 13–14 chạy đúng những máy đó nên hạ nữa không
+  # thêm được máy nào.
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  DEVELOPMENT_TEAM: ""
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  AnimalGifts:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../chung
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Animal Gifts
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        CFBundleLocalizations: [en, vi, zh-Hans, es, hi, ar, pt-BR, ru, ja, de, fr, ko, th, id, ms, fil, tr, it, pl, uk, nl, sv, el, ro, cs]
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: NenMo
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.education
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.denncoffee.animalgifts
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PROVISIONING_PROFILE_SPECIFIER: $(APP_PROFILE)
+  AnimalGiftsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: AnimalGifts
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.denncoffee.animalgifts.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  AnimalGifts:
+    build:
+      targets:
+        AnimalGifts: all
+        AnimalGiftsTests: [test]
+    test:
+      targets: [AnimalGiftsTests]
