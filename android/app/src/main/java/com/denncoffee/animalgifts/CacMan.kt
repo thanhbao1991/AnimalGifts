@@ -344,8 +344,13 @@ class HoiPhuHuynhView(private val app: MainActivity, chu: String, private val do
         hop.addView(phep, LinearLayout.LayoutParams(MP, WC).apply { setMargins(0, ve.dp(10), 0, ve.dp(6)) })
         for (h in listOf("123", "456", "789", "✕0⌫")) {
             val hang = LinearLayout(app)
-            for (k in h) hang.addView(ve.chu(k.toString(), 22f, Ve.DEN).apply {
-                gravity = Gravity.CENTER
+            // ✕ và ⌫ vẽ bằng biểu tượng: phông chữ Android 5 không có đủ hai ký tự này.
+            for (k in h) hang.addView((when (k) {
+                '✕' -> ve.icon(R.drawable.ic_dong, Ve.DEN)
+                '⌫' -> ve.icon(R.drawable.ic_xoa, Ve.DEN)
+                else -> ve.chu(k.toString(), 22f, Ve.DEN).apply { gravity = Gravity.CENTER }
+            }).apply {
+                if (this is ImageView) { scaleType = ImageView.ScaleType.FIT_CENTER; setPadding(0, ve.dk(11), 0, ve.dk(11)) }
                 background = ve.nenBo(Color.argb(18, 0, 0, 0), ve.dp(12).toFloat())
                 setOnClickListener { bam(k) }
             }, LinearLayout.LayoutParams(0, ve.dk(46), 1f).apply { setMargins(ve.dp(5), ve.dp(5), ve.dp(5), ve.dp(5)) })

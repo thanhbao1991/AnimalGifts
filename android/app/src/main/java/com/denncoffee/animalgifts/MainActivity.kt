@@ -124,7 +124,7 @@ class MainActivity : Activity() {
         than = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         thanhTren = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(ve.dk(14), ve.dk(6), ve.dk(14), 0) }
         thanhTren.translationZ = ve.dp(1).toFloat()   // tia sáng của màn mở quà toả ra ngoài khung, nằm dưới các nút
-        khung = FrameLayout(this).apply { clipChildren = false }
+        khung = FrameLayout(this).apply { clipChildren = false; clipToPadding = false }
         hangCo = LinearLayout(this).apply { gravity = Gravity.CENTER; setPadding(0, ve.dp(8), 0, ve.dp(8)); clipChildren = false; clipToPadding = false }
         thanhTab = LinearLayout(this).apply { setBackgroundColor(Ve.trang(0.92f)) }
         than.addView(thanhTren, LinearLayout.LayoutParams(MP, WC))
@@ -158,8 +158,11 @@ class MainActivity : Activity() {
     }
 
     private fun datLe() {
-        than.setPadding(le[0], le[1], le[2], 0)
-        thanhTab.setPadding(0, 0, 0, le[3])
+        than.setPadding(0, le[1], 0, 0)
+        thanhTren.setPadding(ve.dk(14) + le[0], ve.dk(6), ve.dk(14) + le[2], 0)
+        khung.setPadding(le[0], 0, le[2], 0)
+        hangCo.setPadding(le[0], ve.dp(8), le[2], ve.dp(8))
+        thanhTab.setPadding(le[0], 0, le[2], le[3])
         for (v in listOf(chonNgu, phuHuynh)) v?.setPadding(le[0], le[1], le[2], le[3])
     }
 
