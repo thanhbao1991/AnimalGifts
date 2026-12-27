@@ -118,9 +118,13 @@ def anh(thu_muc):
     loc = {l["attributes"]["locale"]: l["id"] for l in goi("GET", f"/v1/appStoreVersions/{v}/appStoreVersionLocalizations", limit=50)["data"]}
 
     def mot(lo, may):
-        tep = sorted(glob.glob(f"{thu_muc}/{may}/{CHU[lo]['ma']}-[1-5].png"))
+        tep = sorted(glob.glob(f"{thu_muc}/{may}/{CHU[lo]['ma']}-[1-5].*"))   # .jpg nhẹ hơn .png nhiều lần; không được có kênh trong suốt
         if not tep: return f"{lo} {may}: KHÔNG CÓ ẢNH"
         bo = {b["attributes"]["screenshotDisplayType"]: b["id"] for b in goi("GET", f"/v1/appStoreVersionLocalizations/{loc[lo]}/appScreenshotSets")["data"]}
+        if KHUNG[may] in bo:   # đã lên đủ đúng các file này thì bỏ qua → đứt giữa chừng cứ chạy lại
+            co = [x["attributes"] for x in goi("GET", f"/v1/appScreenshotSets/{bo[KHUNG[may]]}/appScreenshots")["data"]]
+            if [x["sourceFileChecksum"] for x in co] == [hashlib.md5(open(f, "rb").read()).hexdigest() for f in tep] \
+               and all((x["assetDeliveryState"] or {}).get("state") in ("COMPLETE", "UPLOAD_COMPLETE") for x in co): return f"{lo} {may}: đã có"
         if KHUNG[may] in bo: goi("DELETE", f"/v1/appScreenshotSets/{bo[KHUNG[may]]}")
         b = tao("appScreenshotSets", {"screenshotDisplayType": KHUNG[may]}, {"appStoreVersionLocalization": ("appStoreVersionLocalizations", loc[lo])})["id"]
         for f in tep:
@@ -131,7 +135,7 @@ def anh(thu_muc):
             sua("appScreenshots", s["id"], uploaded=True, sourceFileChecksum=hashlib.md5(d).hexdigest())
         return f"{lo} {may}: {len(tep)} ảnh"
 
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get("LUONG", 6))) as ex:
         for kq in ex.map(lambda x: mot(*x), [(lo, m) for lo in CHU if lo in loc for m in KHUNG]): print(kq, flush=True)
 
 
