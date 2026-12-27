@@ -22,5 +22,5 @@ không mua hàng, không thu thập dữ liệu. iOS 15+, Android 5+. Bundle/pac
 - Android (`JAVA_HOME` = JDK 17): `gradlew testDebugUnitTest bundleRelease`; ký bằng `android/keystore.properties` (không commit).
 
 ## Giấy phép
-Hình vẽ: Fluent Emoji (MIT, xem `chung/MQGiayPhepFluentEmoji.txt`) + vài con và hộp quà vẽ bằng Gemini. Hình giống thật: Gemini. Giọng: Vivibe (vi, en, ja,
-id, tl) và Google Gemini TTS (20 tiếng còn lại). Nhạc và tiếng động tự tổng hợp.
+Hình vẽ: Fluent Emoji (MIT, xem `chung/MQGiayPhepFluentEmoji.txt`) + vài con và hộp quà vẽ bằng Gemini. Hình giống thật: Gemini. Giọng: Vivibe (vi, ja, id —
+bé thật) và Google Gemini TTS (22 tiếng còn lại, `tools/giong/cat_dai.py` nâng về giọng bé ~325 Hz). Nhạc và tiếng động tự tổng hợp.
