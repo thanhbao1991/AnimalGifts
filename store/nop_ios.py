@@ -77,10 +77,10 @@ def ho_so():
     khai = goi("GET", f"/v1/appInfos/{info}/ageRatingDeclaration")["data"]
     cu = goi("GET", f"/v1/appInfos/{goi('GET', f'/v1/apps/{DAT_HANG}/appInfos')['data'][0]['id']}/ageRatingDeclaration")["data"]["attributes"]
     khong = {k: ("NONE" if isinstance(x, str) else False) for k, x in cu.items() if x is not None and "Override" not in k}
-    sua("ageRatingDeclarations", khai["id"], **{**khong, "kidsAgeBand": "FIVE_AND_UNDER"})
+    sua("ageRatingDeclarations", khai["id"], **{**khong, "sharedLocation": False, "datingAndRelationships": False, "kidsAgeBand": "FIVE_AND_UNDER"})
     cap_nhat_chu("appInfoLocalizations", info, "appInfos", lambda x: dict(name=x["ten"], subtitle=x["phu"], privacyPolicyUrl=WEB.format("privacy")))
     cap_nhat_chu("appStoreVersionLocalizations", v, "appStoreVersions", lambda x: dict(description=x["moTa"], keywords=x["tuKhoa"], supportUrl=WEB.format("support")))
-    sua("appStoreVersions", v, copyright="2026 Đenn Coffee", releaseType="AFTER_APPROVAL")
+    sua("appStoreVersions", v, versionString=PHIEN_BAN, copyright="2026 Đenn Coffee", releaseType="AFTER_APPROVAL")
 
     # Người liên hệ khi duyệt: chép từ app Đenn Coffee, app này không có đăng nhập.
     vd = goi("GET", f"/v1/apps/{DAT_HANG}/appStoreVersions", limit=1)["data"][0]["id"]
