@@ -35,6 +35,7 @@ if [ "$KIEU" = store ]; then
   for n in ${TIENG:-en vi zh es ja fr de pt ko th id ar hi ru it tr pl nl sv el ro cs uk ms}; do man $n ""; done
 else
   man en ""; man ar ""
+  for t in YES NO; do chup "suutap-$t" -mq.daChonNgu YES -mq.ngu vi -mq.nhac NO -mq.daMo '(heo,trau,ngua,ho)' -mq.tab suuTap -mq.hinhThat $t; done
   chup dong -mq.daChonNgu YES -mq.ngu vi -mq.nhac NO -mq.tab moQua
   xcrun simctl shutdown "$U"
   # Máy đời cũ: bản iOS cũ nhất có sẵn trên runner + màn nhỏ nhất.

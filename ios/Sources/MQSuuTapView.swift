@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Tab Sưu tập: các con bé đã mở được; chạm để nghe lại tên. Con chưa gặp hiện hộp quà mờ.
+/// Tab Sưu tập: các con bé đã mở được; chạm để nghe lại tên. Con chưa gặp vẫn hiện hình con đó nhưng tối đi, giữ nguyên
+/// dáng cho bé đoán (chủ quán 27/12/2026; trước đó là hộp quà mờ).
 struct MQSuuTapView: View {
     let ngu: MQNgu
     let that: Bool
@@ -50,7 +51,7 @@ struct MQSuuTapView: View {
             .buttonStyle(.plain)
         } else {
             VStack(spacing: 4) {
-                Image("MQQuaDong").resizable().scaledToFit().frame(width: 80 * MQ.k, height: 80 * MQ.k).opacity(0.3)
+                MQHinh(con: con, that: that, co: 80 * MQ.k).colorMultiply(Color(white: 0.22))
                 Text("?")
                     .font(.system(size: 14 * MQ.k, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.gray)
