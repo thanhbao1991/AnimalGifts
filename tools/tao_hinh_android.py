@@ -15,7 +15,10 @@ def mot(f):
     if os.path.exists(ra) and os.path.getmtime(ra) > os.path.getmtime(f): return
     a = Image.open(f).convert('RGBA')
     a.thumbnail((720, 720), Image.LANCZOS)
-    a.save(ra, quality=86, method=4)
+    # Android 5 giải mã sai kênh trong suốt của một số WebP nén mất dữ liệu (vạch đen ngang gà con, chuột… 27/12/2026), tuỳ từng file →
+    # hình vẽ nhỏ nén không mất dữ liệu. 60 hình giống thật + hộp quà hiện có đã đo sạch: đổi hình nào thì xem lại hình đó trên Android 5.
+    if max(a.size) <= 256: a.save(ra, lossless=True, quality=60, method=4)
+    else: a.save(ra, quality=86, method=4)
 
 
 with ThreadPoolExecutor(6) as p: list(p.map(mot, glob.glob(f'{G}/ios/Sources/Assets.xcassets/MQ*.imageset/*.png')))
