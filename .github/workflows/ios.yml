@@ -82,8 +82,11 @@ jobs:
           set -eo pipefail
           mkdir -p /tmp/cham
           UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone [0-9]+ \(' | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
-          xcodebuild test -project AnimalGifts.xcodeproj -scheme ChamThu -destination "id=$UDID" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | grep -vE '^ +(cd|export|builtin|/Applications)' | tail -200
+          chay() { xcodebuild test -project AnimalGifts.xcodeproj -scheme ChamThu -destination "id=$UDID" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO > /tmp/cham/log.txt 2>&1; }
+          # Máy ảo trên runner Intel thỉnh thoảng treo trước khi bài thử kịp chạy → chỉ trường hợp đó mới chạy lại; chạm sai là trượt luôn.
+          chay || { grep -q 'before establishing connection' /tmp/cham/log.txt && chay; } || { tail -200 /tmp/cham/log.txt; exit 1; }
+          grep -E 'Test Case|Executed' /tmp/cham/log.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
