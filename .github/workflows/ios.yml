@@ -16,6 +16,14 @@ on:
         description: "Chụp đủ ảnh giới thiệu store"
         type: boolean
         default: false
+      tieng:
+        description: "Chỉ chụp các tiếng này, vd: en ja (trống = đủ)"
+        type: string
+        default: ""
+      do_treo:
+        description: "CHỈ đo tắt/mở app liên tục xem có đứng màn không"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,7 +37,22 @@ defaults:
     working-directory: ios
 
 jobs:
+  do_treo:
+    if: ${{ inputs.do_treo }}
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - name: Chọn Xcode 26 + XcodeGen
+        run: bash ../tools/ci_chuan_bi.sh
+      - name: Đo
+        run: bash ../tools/do_treo.sh 24
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-treo
+          path: ios/anh
+
   test:
+    if: ${{ !inputs.do_treo }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -43,6 +66,7 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -60
 
   chup:
+    if: ${{ !inputs.do_treo }}
     runs-on: macos-15-intel
     strategy:
       fail-fast: false
@@ -53,6 +77,8 @@ jobs:
       - name: Chọn Xcode 26 + XcodeGen
         run: bash ../tools/ci_chuan_bi.sh
       - name: Chụp màn hình
+        env:
+          TIENG: ${{ inputs.tieng }}
         run: bash ../tools/chup.sh ${{ matrix.may }} ${{ inputs.chup && 'store' || 'nhanh' }}
       - uses: actions/upload-artifact@v7
         with:

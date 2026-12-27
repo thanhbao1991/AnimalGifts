@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Chụp màn hình trên máy ảo, chạy trong ios/: chup.sh iphone|ipad nhanh|store → ios/anh/<tiếng>-<n>-<tên>.png
-# store: 5 ảnh cho mỗi tiếng ở TIENG; nhanh: đủ các màn, một tiếng, thêm máy đời cũ nhất có sẵn.
+# store: 5 ảnh cho mỗi tiếng (biến TIENG="en ja" để chụp lại vài tiếng); nhanh: đủ các màn, một tiếng, thêm máy đời cũ nhất có sẵn.
 set -euo pipefail
 MAY=$1; KIEU=$2; NHAC=NO; [ "$KIEU" = store ] && NHAC=YES; B=com.denncoffee.animalgifts; mkdir -p anh
 xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -iE 'iPhone (17 Pro Max|16 Pro Max|SE)|iPad Pro 13' || true
@@ -11,12 +11,16 @@ xcodebuild build -project AnimalGifts.xcodeproj -scheme AnimalGifts -configurati
   -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO | tail -40
 APP=build/Build/Products/Debug-iphonesimulator/AnimalGifts.app
 DU=$(python3 -c "import json;print('('+','.join(x['id'] for x in json.load(open('../chung/MQTen.json')))+')')")
-bat() { U=$(xcrun simctl create thu "$1" "$2"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; xcrun simctl install "$U" "$APP"; }
+bat() { U=$(xcrun simctl create thu "$1" "$2"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; xcrun simctl install "$U" "$APP"
+  xcrun simctl launch "$U" $B >/dev/null || true; sleep 25; }   # mở một lần cho nóng máy: lần đầu hay chụp trúng màn hình chính
 # chup <tên file> <tham số app…>
-chup() { local f=$1; shift; xcrun simctl terminate "$U" $B 2>/dev/null || true
-  xcrun simctl launch "$U" $B "$@" >/dev/null
-  # Máy ảo trên runner Intel có khi 10–20 giây mới vẽ xong; màn trống nén còn rất nhỏ → chụp lại tới khi đủ to.
-  for _ in $(seq 20); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break; done
+chup() { local f=$1; shift
+  # Máy ảo trên runner Intel có khi 10–20 giây mới vẽ xong; màn trống nén còn rất nhỏ → chụp lại tới khi đủ to, lâu quá thì mở lại app.
+  for _ in 1 2 3 4; do
+    xcrun simctl terminate "$U" $B 2>/dev/null || true; xcrun simctl launch "$U" $B "$@" >/dev/null
+    for _ in $(seq 15); do sleep 2; xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; [ "$(stat -f%z "anh/$f.png")" -gt 250000 ] && break 2; done
+    echo "MÀN TRỐNG quá 30 giây: $f — mở lại"
+  done
   # Đố bé: câu hỏi hiện sau màn chừng một giây (máy ảo chậm gấp mấy lần) → chờ lâu hơn.
   case "$*" in *doBe*) sleep 6;; *) sleep 1;; esac
   xcrun simctl io "$U" screenshot "anh/$f.png" >/dev/null 2>&1; }
@@ -28,7 +32,7 @@ man() { local n=$1 t=$2; local c=(-mq.daChonNgu YES -mq.ngu "$n" -mq.nhac "$NHAC
   chup "$t$n-5" -mq.ngu "$n" -mq.nhac NO; }
 bat "$LOAI" "$RT"
 if [ "$KIEU" = store ]; then
-  for n in en vi zh es ja fr de pt ko th id ar hi ru it tr pl nl sv el ro cs uk ms; do man $n ""; done
+  for n in ${TIENG:-en vi zh es ja fr de pt ko th id ar hi ru it tr pl nl sv el ro cs uk ms}; do man $n ""; done
 else
   man en ""; man ar ""
   chup dong -mq.daChonNgu YES -mq.ngu vi -mq.nhac NO -mq.tab moQua
