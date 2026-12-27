@@ -24,4 +24,4 @@ không mua hàng, không thu thập dữ liệu. iOS 15+, Android 5+. Bundle/pac
 
 ## Giấy phép
 Hình vẽ: Fluent Emoji (MIT, xem `chung/MQGiayPhepFluentEmoji.txt`) + vài con và hộp quà vẽ bằng Gemini. Hình giống thật: Gemini. Giọng: Vivibe (vi, ja, id —
-bé thật) và Google Gemini TTS (22 tiếng còn lại, `tools/giong/cat_dai.py` nâng về giọng bé ~325 Hz). Nhạc và tiếng động tự tổng hợp.
+bé thật) và Google Gemini TTS (22 tiếng còn lại, `tools/giong/cat_dai.py` nâng về tầm giọng bé, tối đa 1,2 lần; mỗi từ chọn lượt máy nghe rõ nhất). Nhạc và tiếng động tự tổng hợp.

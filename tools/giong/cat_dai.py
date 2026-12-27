@@ -8,8 +8,8 @@ VAO, RA = Path(sys.argv[1]), Path(sys.argv[2]); RA.mkdir(exist_ok=True)
 O = Path(__file__).resolve().parent
 MA = [l.split('|')[0] for l in open(r'D:\Code\scripts\be-mo-qua\bang-ten.txt', encoding='utf-8') if l.strip() and l[0] != '#']
 TEN = {l.split('|')[0]: l.strip().split('|')[1].split(',') for l in open(O / 'ten-them.txt', encoding='utf-8') if l.strip()}
-DICH = float(os.environ.get("DICH", 325))   # cao độ đích (Hz): bé 4–6 tuổi. Giọng Leda là thiếu nữ, mỗi bản thu một khác (190–300) → đo rồi nâng riêng từng bản
-AM_SAC = float(os.environ.get("AM_SAC", 1.1))   # âm sắc nâng tối đa chừng này (khoang miệng trẻ con ngắn hơn); cao hơn thì nguyên âm méo ("Duck" nghe thành "Jack"). Phần cao độ còn thiếu nâng riêng, giữ âm sắc
+DICH = float(os.environ.get("DICH", 315))   # cao độ đích (Hz) cho ra giọng bé 4–6 tuổi. Giọng Leda là thiếu nữ, mỗi bản thu một khác (190–300) → đo rồi nâng riêng từng bản
+TOI_DA = 1.2   # nâng quá mức này (hay nâng riêng cao độ bằng rubberband) thì chữ kém rõ hẳn, máy nghe sai gấp đôi → bản thu gốc dưới ~250 Hz thì thu lại, đừng cố nâng
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 
 
@@ -56,14 +56,14 @@ for p in sorted(VAO.glob('*.wav')):
     ds = doan(y, b, 30)
     if not isinstance(ds[0], tuple):
         print('NGHI', p.stem, f'{len(y) / sr:.1f}s', sorted(set(ds))); loi += 1; continue
-    f0 = cao_do(y, sr); nang = max(1, DICH / f0); sac = min(nang, AM_SAC)
+    f0 = cao_do(y, sr); nang = min(TOI_DA, max(1, DICH / f0))
     for k, (a, c) in enumerate(ds):
         z = y[max(0, a * b - b * 4):c * b + b * 10].copy(); n = b * 2
         z[:n] *= np.linspace(0, 1, n); z[-n:] *= np.linspace(1, 0, n)
         rms = np.sqrt((z[np.abs(z) > .02] ** 2).mean()); z *= min(.16 / rms, .95 / np.abs(z).max())
         z = np.concatenate([np.zeros(b * 5), z, np.zeros(b * 12)])
         subprocess.run([ff, '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
-                        '-af', f'asetrate={int(sr * sac)},aresample=32000,rubberband=tempo={1 / sac:.4f}:pitch={nang / sac:.4f}:formant=preserved:pitchq=quality', '-c:a', 'aac', '-b:a', '48k',
+                        '-af', f'asetrate={int(sr * nang)},aresample=32000,atempo={1 / nang:.4f}', '-c:a', 'aac', '-b:a', '48k',
                         str(RA / f'mq_{ng}_{MA[nua * 30 + k]}.m4a')], input=(z * 32767).astype('<i2').tobytes(), check=True)
     d = [(c - a) / 100 for a, c in ds]
     print(p.stem, 'đủ 30', f'dài {min(d):.2f}–{max(d):.2f}s', f'cao độ {f0:.0f} → ×{nang:.2f}')
