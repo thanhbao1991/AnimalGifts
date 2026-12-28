@@ -41,7 +41,7 @@ struct MQSuuTapView: View {
                         .font(.system(size: 14 * MQ.k, weight: .bold, design: .rounded))
                         .foregroundStyle(MQ.do_)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(0.45)
                 }
                 .padding(.vertical, 8)
                 .padding(.horizontal, 4)

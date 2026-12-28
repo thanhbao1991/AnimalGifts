@@ -18,7 +18,7 @@ CHU = {
 Open a gift, meet an animal and hear its name in 25 languages. Works offline.
 toddler,baby,kids,learn,vocabulary,flashcards,sounds,preschool,zoo,farm,language,offline,speech
 Tap the gift box. The lid flies off, an animal pops out, and your child hears its name.
-60 animals, each shown with its whole body
+90 animals, each shown with its whole body
 Names read aloud in 25 languages: tap a flag to switch
 Two picture styles: cute drawings or realistic pictures
 Quiz: hear a name and find the right animal
@@ -30,7 +30,7 @@ The realistic pictures are AI-generated and the voices are computer-generated.""
 Mở hộp quà, gặp con vật và nghe tên của nó bằng 25 thứ tiếng. Không cần mạng.
 bé học nói,trẻ em,con vật,động vật,từ vựng,thẻ học,mầm non,tiếng anh cho bé,sở thú,mở quà
 Bé chạm vào hộp quà. Nắp hộp bay lên, một con vật nhảy ra và bé nghe đọc tên của nó.
-60 con vật, con nào cũng thấy đủ cả thân hình
+90 con vật, con nào cũng thấy đủ cả thân hình
 Đọc tên bằng 25 thứ tiếng: chạm lá cờ để đổi tiếng
 Hai kiểu hình: hình vẽ dễ thương hoặc hình giống thật
 Đố bé: nghe tên rồi tìm đúng con vật
@@ -42,7 +42,7 @@ Hình giống thật do AI vẽ, giọng đọc do máy tạo.""",
 打开礼物,认识一只动物,用25种语言听它的名字。无需联网。
 宝宝,幼儿,儿童,认动物,识字,早教,启蒙,英语,词汇,卡片,动物园,农场,学说话,离线
 宝宝点一下礼物盒,盒盖飞起,一只动物跳出来,同时听到它的名字。
-60种动物,每一种都能看到完整的身体
+90种动物,每一种都能看到完整的身体
 用25种语言朗读名字,点国旗即可切换
 两种图片风格:可爱插画或逼真图片
 小测验:听名字,找出正确的动物
@@ -54,7 +54,7 @@ Hình giống thật do AI vẽ, giọng đọc do máy tạo.""",
 Abre un regalo y escucha el nombre del animal en 25 idiomas. Sin internet.
 bebé,niños,infantil,aprender,vocabulario,tarjetas,preescolar,zoo,granja,idiomas,hablar,inglés
 Toca la caja de regalo. La tapa sale volando, aparece un animal y tu peque escucha su nombre.
-60 animales, todos con el cuerpo entero
+90 animales, todos con el cuerpo entero
 Nombres leídos en voz alta en 25 idiomas: toca una bandera para cambiar
 Dos estilos de imagen: dibujos tiernos o imágenes realistas
 Preguntas: escucha un nombre y busca el animal correcto
@@ -66,7 +66,7 @@ Las imágenes realistas están creadas con IA y las voces están generadas por o
 तोहफ़ा खोलो, जानवर से मिलो और 25 भाषाओं में उसका नाम सुनो। इंटरनेट के बिना।
 बच्चे,शिशु,जानवर,सीखना,शब्द,भाषा,चिड़ियाघर,प्रीस्कूल,अंग्रेज़ी,कार्ड
 तोहफ़े के डिब्बे को छुओ। ढक्कन उड़ता है, एक जानवर बाहर आता है और बच्चा उसका नाम सुनता है।
-60 जानवर, हर एक का पूरा शरीर दिखता है
+90 जानवर, हर एक का पूरा शरीर दिखता है
 25 भाषाओं में नाम सुनें: भाषा बदलने के लिए झंडा छुएँ
 दो तरह की तस्वीरें: प्यारे चित्र या असली जैसी तस्वीरें
 पहेली: नाम सुनो और सही जानवर ढूँढो
@@ -78,7 +78,7 @@ Las imágenes realistas están creadas con IA y las voces están generadas por o
 افتح الهدية وتعرّف على حيوان واسمع اسمه بـ25 لغة. يعمل دون إنترنت.
 أطفال,رضيع,حيوانات,تعليم,كلمات,بطاقات,روضة,حديقة الحيوان,مزرعة,لغات,نطق,إنجليزي
 المس صندوق الهدية. يطير الغطاء ويقفز حيوان ويسمع طفلك اسمه.
-60 حيوانًا، يظهر كل واحد منها بجسمه الكامل
+90 حيوانًا، يظهر كل واحد منها بجسمه الكامل
 أسماء منطوقة بـ25 لغة: المس العلم لتغيير اللغة
 نوعان من الصور: رسوم لطيفة أو صور واقعية
 خمّن: اسمع الاسم وابحث عن الحيوان الصحيح
@@ -90,7 +90,7 @@ Las imágenes realistas están creadas con IA y las voces están generadas por o
 Abra um presente e ouça o nome do animal em 25 idiomas. Sem internet.
 bebê,criança,infantil,aprender,vocabulário,cartões,pré-escola,zoológico,fazenda,idiomas,falar
 Toque na caixa de presente. A tampa voa, um animal aparece e a criança ouve o nome dele.
-60 animais, todos com o corpo inteiro
+90 animais, todos com o corpo inteiro
 Nomes lidos em voz alta em 25 idiomas: toque numa bandeira para trocar
 Dois estilos de imagem: desenhos fofos ou imagens realistas
 Perguntas: ouça um nome e encontre o animal certo
@@ -102,7 +102,7 @@ As imagens realistas são geradas por IA e as vozes são geradas por computador.
 Откройте подарок и услышьте название животного на 25 языках. Без интернета.
 малыш,дети,ребёнок,учим,слова,карточки,животные,зоопарк,ферма,языки,речь,английский
 Коснитесь подарка. Крышка взлетает, появляется животное, и ребёнок слышит, как оно называется.
-60 животных, каждое показано целиком
+90 животных, каждое показано целиком
 Названия звучат на 25 языках: коснитесь флага, чтобы сменить язык
 Два вида картинок: милые рисунки или реалистичные изображения
 Вопросы: услышь название и найди нужное животное
@@ -114,7 +114,7 @@ As imagens realistas são geradas por IA e as vozes são geradas por computador.
 プレゼントをあけて動物に会い、25か国語で名前を聞けます。オフライン対応。
 赤ちゃん,幼児,子供,知育,動物,ことば,英語,絵カード,動物園,単語,発音,おしゃべり
 プレゼントの箱をタッチすると、ふたが飛んで動物が出てきて、名前が聞こえます。
-60種類の動物。どの動物も全身が見えます
+90種類の動物。どの動物も全身が見えます
 25か国語で名前を読み上げ。旗をタッチして切り替え
 絵は2種類。かわいいイラストとリアルな絵
 クイズ。名前を聞いて正しい動物をさがします
@@ -126,7 +126,7 @@ As imagens realistas são geradas por IA e as vozes são geradas por computador.
 Geschenk öffnen, Tier entdecken und seinen Namen in 25 Sprachen hören. Offline.
 baby,kinder,kleinkind,lernen,wörter,tiere,bildkarten,zoo,bauernhof,sprachen,sprechen,englisch
 Tippe auf das Geschenk. Der Deckel fliegt weg, ein Tier springt heraus und dein Kind hört seinen Namen.
-60 Tiere, jedes mit dem ganzen Körper zu sehen
+90 Tiere, jedes mit dem ganzen Körper zu sehen
 Namen in 25 Sprachen vorgelesen: zum Wechseln auf eine Flagge tippen
 Zwei Bildstile: niedliche Zeichnungen oder realistische Bilder
 Quiz: Namen hören und das richtige Tier finden
@@ -138,7 +138,7 @@ Die realistischen Bilder sind KI-generiert, die Stimmen sind computergeneriert."
 Ouvrez un cadeau et écoutez le nom de l'animal en 25 langues. Hors ligne.
 bébé,enfant,apprendre,vocabulaire,imagier,maternelle,zoo,ferme,langues,parler,anglais,mots
 Touchez le cadeau. Le couvercle s'envole, un animal apparaît et votre enfant entend son nom.
-60 animaux, tous montrés en entier
+90 animaux, tous montrés en entier
 Des noms lus à voix haute en 25 langues : touchez un drapeau pour changer
 Deux styles d'images : dessins mignons ou images réalistes
 Quiz : écouter un nom et trouver le bon animal
@@ -150,7 +150,7 @@ Les images réalistes sont générées par IA et les voix par ordinateur.""",
 선물을 열고 동물을 만나 25개 언어로 이름을 들어요. 인터넷이 필요 없어요.
 아기,유아,어린이,동물,낱말카드,단어,영어,한글,동물원,농장,말하기,언어,유치원
 선물 상자를 누르면 뚜껑이 날아가고 동물이 나타나 이름을 들려줘요.
-동물 60종, 모두 온몸이 보여요
+동물 90종, 모두 온몸이 보여요
 25개 언어로 이름을 읽어 줘요. 국기를 누르면 언어가 바뀌어요
 두 가지 그림: 귀여운 그림 또는 실제 같은 그림
 퀴즈: 이름을 듣고 알맞은 동물을 찾아요
@@ -162,7 +162,7 @@ Les images réalistes sont générées par IA et les voix par ordinateur.""",
 เปิดกล่องของขวัญ พบสัตว์ และฟังชื่อได้ 25 ภาษา ใช้ได้โดยไม่ต้องต่อเน็ต
 เด็ก,ทารก,สัตว์,เรียนรู้,คำศัพท์,บัตรคำ,อนุบาล,สวนสัตว์,ฟาร์ม,ภาษา,ภาษาอังกฤษ,หัดพูด
 แตะกล่องของขวัญ ฝากล่องจะลอยขึ้น สัตว์จะโผล่ออกมา แล้วลูกจะได้ยินชื่อของมัน
-สัตว์ 60 ชนิด เห็นครบทั้งตัวทุกชนิด
+สัตว์ 90 ชนิด เห็นครบทั้งตัวทุกชนิด
 อ่านชื่อให้ฟัง 25 ภาษา แตะธงเพื่อเปลี่ยนภาษา
 ภาพสองแบบ: ภาพวาดน่ารักหรือภาพเหมือนจริง
 ทายสัตว์: ฟังชื่อแล้วหาสัตว์ให้ถูก
@@ -174,7 +174,7 @@ Les images réalistes sont générées par IA et les voix par ordinateur.""",
 Buka kado, temui hewan, dan dengar namanya dalam 25 bahasa. Tanpa internet.
 bayi,balita,anak,belajar,kosakata,kartu,paud,tk,kebun binatang,peternakan,bahasa inggris,bicara
 Sentuh kotak kado. Tutupnya terbang, seekor hewan muncul, dan anak mendengar namanya.
-60 hewan, semuanya terlihat utuh
+90 hewan, semuanya terlihat utuh
 Nama dibacakan dalam 25 bahasa: sentuh bendera untuk mengganti
 Dua gaya gambar: gambar lucu atau gambar realistis
 Tebak: dengar nama lalu cari hewan yang benar
@@ -186,7 +186,7 @@ Gambar realistis dibuat dengan AI dan suaranya dibuat oleh komputer.""",
 Buka hadiah, jumpa haiwan dan dengar namanya dalam 25 bahasa. Tanpa internet.
 bayi,kanak-kanak,belajar,kosa kata,kad imbas,prasekolah,zoo,ladang,bahasa inggeris,bertutur
 Sentuh kotak hadiah. Penutupnya terbang, seekor haiwan muncul dan anak anda mendengar namanya.
-60 haiwan, semuanya kelihatan seluruh badan
+90 haiwan, semuanya kelihatan seluruh badan
 Nama dibaca dalam 25 bahasa: sentuh bendera untuk menukar
 Dua gaya gambar: lukisan comel atau gambar realistik
 Teka: dengar nama dan cari haiwan yang betul
@@ -198,7 +198,7 @@ Gambar realistik dijana oleh AI dan suara dijana oleh komputer.""",
 Buksan ang regalo at pakinggan ang pangalan ng hayop sa 25 wika. Offline.
 bata,sanggol,hayop,matuto,salita,zoo,bukid,wika,ingles
 Pindutin ang kahon ng regalo. Lilipad ang takip, lalabas ang isang hayop at maririnig ng bata ang pangalan nito.
-60 hayop, kita ang buong katawan ng bawat isa
+90 hayop, kita ang buong katawan ng bawat isa
 Binabasa ang pangalan sa 25 wika: pindutin ang bandila para magpalit
 Dalawang uri ng larawan: cute na drowing o makatotohanang larawan
 Hulaan: pakinggan ang pangalan at hanapin ang tamang hayop
@@ -210,7 +210,7 @@ Gawa ng AI ang mga makatotohanang larawan at gawa ng computer ang mga boses.""",
 Hediyeyi aç, bir hayvanla tanış ve adını 25 dilde dinle. İnternet gerekmez.
 bebek,çocuk,öğrenme,kelime,kartlar,okul öncesi,hayvanat bahçesi,çiftlik,dil,konuşma,ingilizce
 Hediye kutusuna dokunun. Kapak uçar, bir hayvan çıkar ve çocuğunuz adını duyar.
-60 hayvan, her biri tüm gövdesiyle görünür
+90 hayvan, her biri tüm gövdesiyle görünür
 Adlar 25 dilde seslendirilir: değiştirmek için bir bayrağa dokunun
 İki resim türü: sevimli çizimler veya gerçekçi resimler
 Bilmece: adı dinle ve doğru hayvanı bul
@@ -222,7 +222,7 @@ Gerçekçi resimler yapay zekâyla, sesler bilgisayarla üretilmiştir.""",
 Apri un regalo, incontra un animale e ascolta il suo nome in 25 lingue. Offline.
 bambini,neonati,imparare,vocabolario,carte,asilo,zoo,fattoria,lingue,parlare,inglese,parole
 Tocca il regalo. Il coperchio vola via, spunta un animale e il bambino ne sente il nome.
-60 animali, tutti mostrati a figura intera
+90 animali, tutti mostrati a figura intera
 Nomi letti ad alta voce in 25 lingue: tocca una bandiera per cambiare
 Due stili di immagini: disegni teneri o immagini realistiche
 Quiz: ascolta un nome e trova l'animale giusto
@@ -234,7 +234,7 @@ Le immagini realistiche sono generate dall'IA e le voci dal computer.""",
 Otwórz prezent, poznaj zwierzę i posłuchaj jego nazwy w 25 językach. Offline.
 dziecko,maluch,nauka,słówka,karty,przedszkole,zoo,farma,języki,mówienie,angielski,niemowlę
 Dotknij prezentu. Pokrywka odlatuje, wyskakuje zwierzę, a dziecko słyszy jego nazwę.
-60 zwierząt, każde pokazane w całości
+90 zwierząt, każde pokazane w całości
 Nazwy czytane na głos w 25 językach: dotknij flagi, aby zmienić
 Dwa rodzaje obrazków: urocze rysunki lub realistyczne obrazy
 Quiz: posłuchaj nazwy i znajdź właściwe zwierzę
@@ -246,7 +246,7 @@ Realistyczne obrazy wygenerowała AI, a głosy komputer.""",
 Відкрийте подарунок і почуйте назву тварини 25 мовами. Без інтернету.
 малюк,діти,дитина,вчимо,слова,картки,тварини,зоопарк,ферма,мови,мовлення,англійська
 Торкніться подарунка. Кришка злітає, з'являється тварина, і дитина чує її назву.
-60 тварин, кожну видно повністю
+90 тварин, кожну видно повністю
 Назви звучать 25 мовами: торкніться прапора, щоб змінити мову
 Два види картинок: милі малюнки або реалістичні зображення
 Запитання: почуй назву й знайди правильну тварину
@@ -258,7 +258,7 @@ Realistyczne obrazy wygenerowała AI, a głosy komputer.""",
 Open een cadeau, ontmoet een dier en hoor de naam in 25 talen. Werkt offline.
 baby,peuter,kinderen,leren,woordjes,kaarten,dieren,dierentuin,boerderij,talen,praten,engels
 Tik op het cadeau. Het deksel vliegt eraf, er springt een dier uit en je kind hoort de naam.
-60 dieren, allemaal helemaal in beeld
+90 dieren, allemaal helemaal in beeld
 Namen voorgelezen in 25 talen: tik op een vlag om te wisselen
 Twee soorten plaatjes: schattige tekeningen of realistische plaatjes
 Quiz: luister naar de naam en zoek het juiste dier
@@ -270,7 +270,7 @@ De realistische plaatjes zijn met AI gemaakt en de stemmen door de computer.""",
 Öppna en present, möt ett djur och hör dess namn på 25 språk. Fungerar offline.
 bebis,barn,småbarn,lära,ord,kort,förskola,djur,djurpark,bondgård,språk,prata,engelska
 Tryck på presenten. Locket flyger av, ett djur hoppar fram och ditt barn hör vad det heter.
-60 djur, alla visas med hela kroppen
+90 djur, alla visas med hela kroppen
 Namnen läses upp på 25 språk: tryck på en flagga för att byta
 Två bildstilar: gulliga teckningar eller realistiska bilder
 Frågelek: lyssna på namnet och hitta rätt djur
@@ -282,7 +282,7 @@ De realistiska bilderna är AI-genererade och rösterna är datorgenererade.""",
 Άνοιξε το δώρο και άκου το όνομα του ζώου σε 25 γλώσσες. Εκτός σύνδεσης.
 μωρό,παιδιά,νήπιο,μαθαίνω,λέξεις,κάρτες,ζώα,ζωολογικός κήπος,φάρμα,γλώσσες,ομιλία,αγγλικά
 Αγγίξτε το δώρο. Το καπάκι πετάει, εμφανίζεται ένα ζώο και το παιδί ακούει το όνομά του.
-60 ζώα, όλα με ολόκληρο το σώμα τους
+90 ζώα, όλα με ολόκληρο το σώμα τους
 Ονόματα που διαβάζονται σε 25 γλώσσες: αγγίξτε μια σημαία για αλλαγή
 Δύο είδη εικόνων: χαριτωμένα σχέδια ή ρεαλιστικές εικόνες
 Κουίζ: άκουσε το όνομα και βρες το σωστό ζώο
@@ -294,7 +294,7 @@ De realistiska bilderna är AI-genererade och rösterna är datorgenererade.""",
 Deschide un cadou și ascultă numele animalului în 25 de limbi. Offline.
 bebeluș,copii,învățare,cuvinte,cartonașe,grădiniță,animale,zoo,fermă,limbi,vorbire,engleză
 Atinge cutia de cadou. Capacul zboară, apare un animal, iar copilul îi aude numele.
-60 de animale, toate arătate în întregime
+90 de animale, toate arătate în întregime
 Nume citite cu voce tare în 25 de limbi: atinge un steag pentru a schimba
 Două stiluri de imagini: desene drăguțe sau imagini realiste
 Ghicește: ascultă numele și găsește animalul potrivit
@@ -306,7 +306,7 @@ Imaginile realiste sunt generate de AI, iar vocile de calculator.""",
 Otevři dárek, poznej zvíře a poslechni si jeho název ve 25 jazycích. Offline.
 miminko,děti,batole,učení,slovíčka,kartičky,školka,zvířata,zoo,farma,jazyky,mluvení,angličtina
 Klepněte na dárek. Víko odletí, vyskočí zvíře a dítě uslyší, jak se jmenuje.
-60 zvířat, každé je vidět celé
+90 zvířat, každé je vidět celé
 Názvy čtené nahlas ve 25 jazycích: jazyk změníte klepnutím na vlajku
 Dva druhy obrázků: roztomilé kresby nebo realistické obrázky
 Hádanka: poslechni si název a najdi správné zvíře

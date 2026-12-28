@@ -5,7 +5,7 @@ không mua hàng, không thu thập dữ liệu. iOS 15+, Android 5+. Bundle/pac
 
 | Thư mục | Nội dung |
 |---|---|
-| `chung/` | Dùng chung hai bản: `MQTen.json` (60 con × 25 tiếng), `MQChu.json` (chữ giao diện), `am/` (giọng, nhạc), `co/` (cờ) |
+| `chung/` | Dùng chung hai bản: `MQTen.json` (90 con × 25 tiếng), `MQChu.json` (chữ giao diện), `am/` (giọng, nhạc), `co/` (cờ) |
 | `ios/` | SwiftUI + XcodeGen. Hình ở `Assets.xcassets`: `MQ_*` hình vẽ, `MQT_*` giống thật |
 | `android/` | Kotlin thuần View, không thư viện ngoài. Hình WebP sinh từ iOS bằng `tools/tao_hinh_android.py` |
 | `store/` | `mo_ta.py` (giới thiệu 25 tiếng → `mo-ta.json`), `nop_ios.py`, `nop_play.py` |

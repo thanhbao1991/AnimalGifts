@@ -5,9 +5,9 @@ import UIKit
 /// Con nào cũng đủ ảnh, tên và giọng đọc cả 25 tiếng; bốc hết túi mới lặp; câu đố luôn có đáp án.
 final class AnimalGiftsTests: XCTestCase {
     func testConNaoCungDuAnhTenVaGiongDoc() {
-        XCTAssertEqual(MQDongVat.tatCa.count, 60)
+        XCTAssertEqual(MQDongVat.tatCa.count, 90)
         XCTAssertEqual(MQNgu.tatCa.count, 25)
-        XCTAssertEqual(Set(MQDongVat.tatCa.map(\.id)).count, 60)
+        XCTAssertEqual(Set(MQDongVat.tatCa.map(\.id)).count, 90)
         for con in MQDongVat.tatCa {
             XCTAssertNotNil(UIImage(named: con.anh(that: false)), "Thiếu hình vẽ \(con.id)")
             if con.that { XCTAssertNotNil(UIImage(named: "MQT_" + con.id), "Thiếu hình thật \(con.id)") }
@@ -17,7 +17,7 @@ final class AnimalGiftsTests: XCTestCase {
             }
         }
         for ngu in MQNgu.tatCa {
-            XCTAssertEqual(Set(MQDongVat.tatCa.map { $0.ten(ngu) }).count, 60, "Trùng tên tiếng \(ngu.ma)")
+            XCTAssertEqual(Set(MQDongVat.tatCa.map { $0.ten(ngu) }).count, 90, "Trùng tên tiếng \(ngu.ma)")
         }
         for ten in ["MQQuaDong", "MQThan", "MQThanTruoc", "MQNap"] { XCTAssertNotNil(UIImage(named: ten), ten) }
         for ten in ["mq_nhac", "mq_mo", "mq_dung", "mq_sai"] {
