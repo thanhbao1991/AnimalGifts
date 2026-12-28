@@ -23,7 +23,12 @@
   "phNutWeb": "Xem chính sách trên web",
   "phNguon": "Hình và giọng đọc",
   "phNguonND": "Giọng đọc do máy tạo (Vivibe, Google Gemini). Hình giống thật do AI vẽ (Google Gemini). Phần lớn hình vẽ là Fluent Emoji của Microsoft, giấy phép MIT bên dưới; một số hình do AI vẽ.",
-  "phHoi": "Nhờ người lớn trả lời để tiếp tục"
+  "phHoi": "Nhờ người lớn trả lời để tiếp tục",
+  "phConVat": "Con vật được hiện",
+  "phConVatND": "Ẩn những con phụ huynh không muốn bé thấy. Con đã ẩn sẽ không có trong hộp quà, câu đố và bộ sưu tập.",
+  "phChonCon": "Chọn con vật",
+  "phChonConND": "Chạm vào con vật để ẩn hoặc hiện lại. Phải để lại ít nhất 4 con.",
+  "phHienHet": "Hiện tất cả"
  },
  {
   "ma": "en",
@@ -49,7 +54,12 @@
   "phNutWeb": "Read the privacy policy online",
   "phNguon": "Pictures and voices",
   "phNguonND": "Voices are computer-generated (Vivibe, Google Gemini). The realistic pictures are not photographs: they were created with AI (Google Gemini). Most drawings are Microsoft Fluent Emoji under the MIT License below; some were drawn with AI.",
-  "phHoi": "Ask a grown-up to answer to continue"
+  "phHoi": "Ask a grown-up to answer to continue",
+  "phConVat": "Animals shown",
+  "phConVatND": "Hide any animal you do not want your child to see. Hidden animals will not appear in gifts, the quiz or the collection.",
+  "phChonCon": "Choose animals",
+  "phChonConND": "Tap an animal to hide it or show it again. At least 4 must stay on.",
+  "phHienHet": "Show all"
  },
  {
   "ma": "zh",
@@ -75,7 +85,12 @@
   "phNutWeb": "在网页上查看隐私政策",
   "phNguon": "图片与声音",
   "phNguonND": "声音由计算机生成（Vivibe、Google Gemini）。写实图片并非照片，由 AI（Google Gemini）生成。大部分图画为 Microsoft Fluent Emoji，采用下方的 MIT 许可证；部分图画由 AI 绘制。",
-  "phHoi": "请大人回答后继续"
+  "phHoi": "请大人回答后继续",
+  "phConVat": "显示的动物",
+  "phConVatND": "可以隐藏不想让孩子看到的动物。隐藏后，它们不会出现在礼物盒、猜谜和收藏中。",
+  "phChonCon": "选择动物",
+  "phChonConND": "点击动物即可隐藏或重新显示。至少要保留4只。",
+  "phHienHet": "全部显示"
  },
  {
   "ma": "es",
@@ -101,7 +116,12 @@
   "phNutWeb": "Leer la política de privacidad en la web",
   "phNguon": "Imágenes y voces",
   "phNguonND": "Las voces están generadas por ordenador (Vivibe, Google Gemini). Las imágenes realistas no son fotos: se crearon con IA (Google Gemini). La mayoría de los dibujos son Fluent Emoji de Microsoft, con la licencia MIT de abajo; algunos se dibujaron con IA.",
-  "phHoi": "Pide a un adulto que responda para continuar"
+  "phHoi": "Pide a un adulto que responda para continuar",
+  "phConVat": "Animales visibles",
+  "phConVatND": "Oculta los animales que no quieras que vea tu hijo. No aparecerán en los regalos, las adivinanzas ni la colección.",
+  "phChonCon": "Elegir animales",
+  "phChonConND": "Toca un animal para ocultarlo o volver a mostrarlo. Deben quedar al menos 4.",
+  "phHienHet": "Mostrar todos"
  },
  {
   "ma": "hi",
@@ -127,7 +147,12 @@
   "phNutWeb": "वेब पर गोपनीयता नीति पढ़ें",
   "phNguon": "चित्र और आवाज़ें",
   "phNguonND": "आवाज़ें कंप्यूटर से बनाई गई हैं (Vivibe, Google Gemini)। असली जैसी तस्वीरें फ़ोटो नहीं हैं, वे AI (Google Gemini) से बनाई गई हैं। अधिकांश चित्र Microsoft Fluent Emoji हैं, जो नीचे दिए MIT लाइसेंस के तहत हैं; कुछ AI से बनाए गए हैं।",
-  "phHoi": "आगे बढ़ने के लिए किसी बड़े से जवाब दिलवाएँ"
+  "phHoi": "आगे बढ़ने के लिए किसी बड़े से जवाब दिलवाएँ",
+  "phConVat": "दिखने वाले जानवर",
+  "phConVatND": "जो जानवर आप बच्चे को नहीं दिखाना चाहते, उन्हें छिपा दें। छिपे हुए जानवर तोहफ़ों, पहेली और संग्रह में नहीं आएँगे।",
+  "phChonCon": "जानवर चुनें",
+  "phChonConND": "छिपाने या फिर से दिखाने के लिए जानवर को छुएँ। कम से कम 4 जानवर रहने चाहिए।",
+  "phHienHet": "सभी दिखाएँ"
  },
  {
   "ma": "ar",
@@ -153,7 +178,12 @@
   "phNutWeb": "قراءة سياسة الخصوصية على الويب",
   "phNguon": "الصور والأصوات",
   "phNguonND": "الأصوات مولّدة بالحاسوب (Vivibe وGoogle Gemini). الصور الواقعية ليست صورًا فوتوغرافية، بل أُنشئت بالذكاء الاصطناعي (Google Gemini). معظم الرسوم من Microsoft Fluent Emoji بموجب ترخيص MIT أدناه، وبعضها مرسوم بالذكاء الاصطناعي.",
-  "phHoi": "اطلب من شخص بالغ الإجابة للمتابعة"
+  "phHoi": "اطلب من شخص بالغ الإجابة للمتابعة",
+  "phConVat": "الحيوانات الظاهرة",
+  "phConVatND": "أخفِ أي حيوان لا تريد أن يراه طفلك. لن تظهر الحيوانات المخفية في الهدايا ولا في الأحجية ولا في المجموعة.",
+  "phChonCon": "اختيار الحيوانات",
+  "phChonConND": "المس الحيوان لإخفائه أو إظهاره من جديد. يجب أن تبقى 4 حيوانات على الأقل.",
+  "phHienHet": "إظهار الكل"
  },
  {
   "ma": "pt",
@@ -179,7 +209,12 @@
   "phNutWeb": "Ler a política de privacidade na web",
   "phNguon": "Imagens e vozes",
   "phNguonND": "As vozes são geradas por computador (Vivibe, Google Gemini). As imagens realistas não são fotos: foram criadas com IA (Google Gemini). A maioria dos desenhos é Microsoft Fluent Emoji, sob a licença MIT abaixo; alguns foram desenhados com IA.",
-  "phHoi": "Peça a um adulto para responder e continuar"
+  "phHoi": "Peça a um adulto para responder e continuar",
+  "phConVat": "Animais exibidos",
+  "phConVatND": "Oculte os animais que você não quer que a criança veja. Eles não vão aparecer nos presentes, no quiz nem na coleção.",
+  "phChonCon": "Escolher animais",
+  "phChonConND": "Toque em um animal para ocultar ou mostrar de novo. Pelo menos 4 devem ficar visíveis.",
+  "phHienHet": "Mostrar todos"
  },
  {
   "ma": "ru",
@@ -205,7 +240,12 @@
   "phNutWeb": "Политика конфиденциальности на сайте",
   "phNguon": "Картинки и голоса",
   "phNguonND": "Голоса созданы компьютером (Vivibe, Google Gemini). Реалистичные картинки — не фотографии, они созданы ИИ (Google Gemini). Большинство рисунков — Microsoft Fluent Emoji по лицензии MIT (ниже); некоторые нарисованы ИИ.",
-  "phHoi": "Попросите взрослого ответить, чтобы продолжить"
+  "phHoi": "Попросите взрослого ответить, чтобы продолжить",
+  "phConVat": "Какие звери показываются",
+  "phConVatND": "Скройте животных, которых ребёнку лучше не видеть. Они не появятся в подарках, загадках и коллекции.",
+  "phChonCon": "Выбрать животных",
+  "phChonConND": "Нажмите на животное, чтобы скрыть его или показать снова. Должно остаться не меньше 4.",
+  "phHienHet": "Показать всех"
  },
  {
   "ma": "ja",
@@ -231,7 +271,12 @@
   "phNutWeb": "プライバシーポリシーをウェブで見る",
   "phNguon": "絵と音声について",
   "phNguonND": "音声はコンピューターで作成しています（Vivibe、Google Gemini）。リアルな絵は写真ではなく、AI（Google Gemini）で作成したものです。絵の多くは Microsoft の Fluent Emoji（下記 MIT ライセンス）で、一部は AI で描いています。",
-  "phHoi": "大人の方が答えてください"
+  "phHoi": "大人の方が答えてください",
+  "phConVat": "表示する動物",
+  "phConVatND": "お子さまに見せたくない動物を非表示にできます。非表示の動物は、プレゼント、クイズ、ずかんに出てきません。",
+  "phChonCon": "動物を選ぶ",
+  "phChonConND": "動物をタッチすると、非表示と表示が切り替わります。4種類以上は残してください。",
+  "phHienHet": "すべて表示"
  },
  {
   "ma": "de",
@@ -257,7 +302,12 @@
   "phNutWeb": "Datenschutzerklärung im Web lesen",
   "phNguon": "Bilder und Stimmen",
   "phNguonND": "Die Stimmen sind computergeneriert (Vivibe, Google Gemini). Die realistischen Bilder sind keine Fotos, sondern mit KI erstellt (Google Gemini). Die meisten Zeichnungen sind Microsoft Fluent Emoji unter der unten stehenden MIT-Lizenz; einige wurden mit KI gezeichnet.",
-  "phHoi": "Bitte einen Erwachsenen antworten lassen"
+  "phHoi": "Bitte einen Erwachsenen antworten lassen",
+  "phConVat": "Angezeigte Tiere",
+  "phConVatND": "Blenden Sie Tiere aus, die Ihr Kind nicht sehen soll. Ausgeblendete Tiere erscheinen weder in den Geschenken noch im Quiz oder in der Sammlung.",
+  "phChonCon": "Tiere auswählen",
+  "phChonConND": "Auf ein Tier tippen, um es aus- oder wieder einzublenden. Mindestens 4 müssen bleiben.",
+  "phHienHet": "Alle zeigen"
  },
  {
   "ma": "fr",
@@ -283,7 +333,12 @@
   "phNutWeb": "Lire la politique de confidentialité en ligne",
   "phNguon": "Images et voix",
   "phNguonND": "Les voix sont générées par ordinateur (Vivibe, Google Gemini). Les images réalistes ne sont pas des photos : elles ont été créées par IA (Google Gemini). La plupart des dessins sont des Fluent Emoji de Microsoft, sous la licence MIT ci-dessous ; certains ont été dessinés par IA.",
-  "phHoi": "Demande à un adulte de répondre pour continuer"
+  "phHoi": "Demande à un adulte de répondre pour continuer",
+  "phConVat": "Animaux affichés",
+  "phConVatND": "Masquez les animaux que vous ne voulez pas montrer à votre enfant. Ils n’apparaîtront ni dans les cadeaux, ni dans le quiz, ni dans la collection.",
+  "phChonCon": "Choisir les animaux",
+  "phChonConND": "Touchez un animal pour le masquer ou l’afficher à nouveau. Il doit en rester au moins 4.",
+  "phHienHet": "Tout afficher"
  },
  {
   "ma": "ko",
@@ -309,7 +364,12 @@
   "phNutWeb": "웹에서 개인정보처리방침 보기",
   "phNguon": "그림과 목소리",
   "phNguonND": "목소리는 컴퓨터로 만들었습니다(Vivibe, Google Gemini). 실물 같은 그림은 사진이 아니라 AI(Google Gemini)로 만들었습니다. 그림 대부분은 아래 MIT 라이선스의 Microsoft Fluent Emoji이며 일부는 AI로 그렸습니다.",
-  "phHoi": "계속하려면 어른이 답해 주세요"
+  "phHoi": "계속하려면 어른이 답해 주세요",
+  "phConVat": "표시되는 동물",
+  "phConVatND": "아이에게 보여 주고 싶지 않은 동물을 숨길 수 있어요. 숨긴 동물은 선물, 퀴즈, 모음에 나오지 않아요.",
+  "phChonCon": "동물 선택",
+  "phChonConND": "동물을 누르면 숨기거나 다시 표시할 수 있어요. 4마리 이상은 남겨 두어야 해요.",
+  "phHienHet": "모두 표시"
  },
  {
   "ma": "th",
@@ -335,7 +395,12 @@
   "phNutWeb": "อ่านนโยบายความเป็นส่วนตัวบนเว็บ",
   "phNguon": "ภาพและเสียง",
   "phNguonND": "เสียงสร้างด้วยคอมพิวเตอร์ (Vivibe, Google Gemini) ภาพเหมือนจริงไม่ใช่ภาพถ่าย แต่สร้างด้วย AI (Google Gemini) ภาพวาดส่วนใหญ่คือ Microsoft Fluent Emoji ภายใต้สัญญาอนุญาต MIT ด้านล่าง บางภาพวาดด้วย AI",
-  "phHoi": "ให้ผู้ใหญ่ตอบเพื่อไปต่อ"
+  "phHoi": "ให้ผู้ใหญ่ตอบเพื่อไปต่อ",
+  "phConVat": "สัตว์ที่แสดง",
+  "phConVatND": "ซ่อนสัตว์ที่คุณไม่อยากให้ลูกเห็นได้ สัตว์ที่ซ่อนไว้จะไม่ปรากฏในกล่องของขวัญ เกมทายสัตว์ และคอลเลกชัน",
+  "phChonCon": "เลือกสัตว์",
+  "phChonConND": "แตะตัวสัตว์เพื่อซ่อนหรือแสดงอีกครั้ง ต้องเหลืออย่างน้อย 4 ตัว",
+  "phHienHet": "แสดงทั้งหมด"
  },
  {
   "ma": "id",
@@ -361,7 +426,12 @@
   "phNutWeb": "Baca kebijakan privasi di web",
   "phNguon": "Gambar dan suara",
   "phNguonND": "Suara dibuat oleh komputer (Vivibe, Google Gemini). Gambar realistis bukan foto, melainkan dibuat dengan AI (Google Gemini). Sebagian besar gambar adalah Microsoft Fluent Emoji dengan Lisensi MIT di bawah; sebagian digambar dengan AI.",
-  "phHoi": "Minta orang dewasa menjawab untuk melanjutkan"
+  "phHoi": "Minta orang dewasa menjawab untuk melanjutkan",
+  "phConVat": "Hewan yang ditampilkan",
+  "phConVatND": "Sembunyikan hewan yang tidak ingin Anda perlihatkan kepada anak. Hewan itu tidak akan muncul di kado, tebak-tebakan, maupun koleksi.",
+  "phChonCon": "Pilih hewan",
+  "phChonConND": "Sentuh hewan untuk menyembunyikan atau menampilkannya lagi. Minimal 4 hewan harus tetap ada.",
+  "phHienHet": "Tampilkan semua"
  },
  {
   "ma": "ms",
@@ -387,7 +457,12 @@
   "phNutWeb": "Baca dasar privasi di web",
   "phNguon": "Gambar dan suara",
   "phNguonND": "Suara dijana oleh komputer (Vivibe, Google Gemini). Gambar realistik bukan foto, tetapi dihasilkan dengan AI (Google Gemini). Kebanyakan lukisan ialah Microsoft Fluent Emoji di bawah Lesen MIT di bawah; sebahagiannya dilukis dengan AI.",
-  "phHoi": "Minta orang dewasa menjawab untuk meneruskan"
+  "phHoi": "Minta orang dewasa menjawab untuk meneruskan",
+  "phConVat": "Haiwan yang dipaparkan",
+  "phConVatND": "Sembunyikan haiwan yang anda tidak mahu anak lihat. Haiwan itu tidak akan muncul dalam hadiah, teka-teki atau koleksi.",
+  "phChonCon": "Pilih haiwan",
+  "phChonConND": "Sentuh haiwan untuk menyembunyikan atau memaparkannya semula. Sekurang-kurangnya 4 mesti kekal.",
+  "phHienHet": "Papar semua"
  },
  {
   "ma": "tl",
@@ -413,7 +488,12 @@
   "phNutWeb": "Basahin ang privacy policy sa web",
   "phNguon": "Mga larawan at boses",
   "phNguonND": "Gawa ng computer ang mga boses (Vivibe, Google Gemini). Hindi litrato ang mga larawang mukhang totoo; ginawa ang mga ito gamit ang AI (Google Gemini). Karamihan sa mga drowing ay Microsoft Fluent Emoji sa ilalim ng MIT License sa ibaba; ang ilan ay iginuhit gamit ang AI.",
-  "phHoi": "Magpatulong sa nakatatanda para magpatuloy"
+  "phHoi": "Magpatulong sa nakatatanda para magpatuloy",
+  "phConVat": "Mga hayop na ipinapakita",
+  "phConVatND": "Itago ang mga hayop na ayaw ninyong makita ng bata. Hindi lalabas ang mga ito sa regalo, hulaan, at koleksyon.",
+  "phChonCon": "Pumili ng mga hayop",
+  "phChonConND": "Pindutin ang hayop para itago o ipakita ulit. Hindi bababa sa 4 ang dapat matira.",
+  "phHienHet": "Ipakita lahat"
  },
  {
   "ma": "tr",
@@ -439,7 +519,12 @@
   "phNutWeb": "Gizlilik politikasını web’de oku",
   "phNguon": "Resimler ve sesler",
   "phNguonND": "Sesler bilgisayarla üretilmiştir (Vivibe, Google Gemini). Gerçekçi resimler fotoğraf değildir, yapay zekâ ile oluşturulmuştur (Google Gemini). Çizimlerin çoğu aşağıdaki MIT Lisansı kapsamındaki Microsoft Fluent Emoji’dir; bazıları yapay zekâ ile çizilmiştir.",
-  "phHoi": "Devam etmek için bir yetişkin yanıtlasın"
+  "phHoi": "Devam etmek için bir yetişkin yanıtlasın",
+  "phConVat": "Gösterilen hayvanlar",
+  "phConVatND": "Çocuğunuzun görmesini istemediğiniz hayvanları gizleyin. Gizlenen hayvanlar hediyelerde, bilmecede ve koleksiyonda çıkmaz.",
+  "phChonCon": "Hayvanları seç",
+  "phChonConND": "Gizlemek veya yeniden göstermek için hayvana dokunun. En az 4 hayvan kalmalıdır.",
+  "phHienHet": "Tümünü göster"
  },
  {
   "ma": "it",
@@ -465,7 +550,12 @@
   "phNutWeb": "Leggi l’informativa sulla privacy sul web",
   "phNguon": "Immagini e voci",
   "phNguonND": "Le voci sono generate al computer (Vivibe, Google Gemini). Le immagini realistiche non sono foto: sono state create con l’IA (Google Gemini). La maggior parte dei disegni è Microsoft Fluent Emoji con la licenza MIT qui sotto; alcuni sono stati disegnati con l’IA.",
-  "phHoi": "Chiedi a un adulto di rispondere per continuare"
+  "phHoi": "Chiedi a un adulto di rispondere per continuare",
+  "phConVat": "Animali mostrati",
+  "phConVatND": "Nascondi gli animali che non vuoi far vedere al bambino. Non compariranno nei regali, negli indovinelli né nella collezione.",
+  "phChonCon": "Scegli gli animali",
+  "phChonConND": "Tocca un animale per nasconderlo o mostrarlo di nuovo. Devono restarne almeno 4.",
+  "phHienHet": "Mostra tutti"
  },
  {
   "ma": "pl",
@@ -491,7 +581,12 @@
   "phNutWeb": "Przeczytaj politykę prywatności w sieci",
   "phNguon": "Obrazki i głosy",
   "phNguonND": "Głosy wygenerował komputer (Vivibe, Google Gemini). Realistyczne obrazki to nie zdjęcia, stworzyła je sztuczna inteligencja (Google Gemini). Większość rysunków to Microsoft Fluent Emoji na licencji MIT poniżej; niektóre narysowała sztuczna inteligencja.",
-  "phHoi": "Poproś osobę dorosłą o odpowiedź, aby kontynuować"
+  "phHoi": "Poproś osobę dorosłą o odpowiedź, aby kontynuować",
+  "phConVat": "Pokazywane zwierzęta",
+  "phConVatND": "Ukryj zwierzęta, których dziecko nie powinno widzieć. Nie pojawią się w prezentach, zagadkach ani w kolekcji.",
+  "phChonCon": "Wybierz zwierzęta",
+  "phChonConND": "Dotknij zwierzęcia, aby je ukryć lub pokazać ponownie. Muszą zostać co najmniej 4.",
+  "phHienHet": "Pokaż wszystkie"
  },
  {
   "ma": "uk",
@@ -517,7 +612,12 @@
   "phNutWeb": "Політика приватності на сайті",
   "phNguon": "Малюнки й голоси",
   "phNguonND": "Голоси створено комп’ютером (Vivibe, Google Gemini). Реалістичні картинки — не фотографії, їх створено за допомогою ШІ (Google Gemini). Більшість малюнків — Microsoft Fluent Emoji за ліцензією MIT (нижче); деякі намальовано за допомогою ШІ.",
-  "phHoi": "Попросіть дорослого відповісти, щоб продовжити"
+  "phHoi": "Попросіть дорослого відповісти, щоб продовжити",
+  "phConVat": "Які звірі показуються",
+  "phConVatND": "Приховайте тварин, яких дитині краще не бачити. Вони не з’являться в подарунках, загадках і колекції.",
+  "phChonCon": "Вибрати тварин",
+  "phChonConND": "Торкніться тварини, щоб приховати її або показати знову. Має залишитися щонайменше 4.",
+  "phHienHet": "Показати всіх"
  },
  {
   "ma": "nl",
@@ -543,7 +643,12 @@
   "phNutWeb": "Lees het privacybeleid op het web",
   "phNguon": "Plaatjes en stemmen",
   "phNguonND": "De stemmen zijn door een computer gemaakt (Vivibe, Google Gemini). De realistische plaatjes zijn geen foto’s, maar gemaakt met AI (Google Gemini). De meeste tekeningen zijn Microsoft Fluent Emoji onder de MIT-licentie hieronder; enkele zijn met AI getekend.",
-  "phHoi": "Vraag een volwassene om te antwoorden"
+  "phHoi": "Vraag een volwassene om te antwoorden",
+  "phConVat": "Getoonde dieren",
+  "phConVatND": "Verberg dieren die je kind niet hoeft te zien. Ze verschijnen niet in de cadeaus, de quiz of de verzameling.",
+  "phChonCon": "Dieren kiezen",
+  "phChonConND": "Tik op een dier om het te verbergen of weer te tonen. Er moeten er minstens 4 overblijven.",
+  "phHienHet": "Alles tonen"
  },
  {
   "ma": "sv",
@@ -569,7 +674,12 @@
   "phNutWeb": "Läs integritetspolicyn på webben",
   "phNguon": "Bilder och röster",
   "phNguonND": "Rösterna är datorgenererade (Vivibe, Google Gemini). De verklighetstrogna bilderna är inte foton, de är skapade med AI (Google Gemini). De flesta teckningar är Microsoft Fluent Emoji under MIT-licensen nedan; några är ritade med AI.",
-  "phHoi": "Be en vuxen svara för att fortsätta"
+  "phHoi": "Be en vuxen svara för att fortsätta",
+  "phConVat": "Djur som visas",
+  "phConVatND": "Dölj djur som du inte vill att barnet ska se. De dyker inte upp i presenterna, gissningsleken eller samlingen.",
+  "phChonCon": "Välj djur",
+  "phChonConND": "Tryck på ett djur för att dölja det eller visa det igen. Minst 4 måste vara kvar.",
+  "phHienHet": "Visa alla"
  },
  {
   "ma": "el",
@@ -595,7 +705,12 @@
   "phNutWeb": "Διαβάστε την πολιτική απορρήτου στον ιστό",
   "phNguon": "Εικόνες και φωνές",
   "phNguonND": "Οι φωνές δημιουργήθηκαν από υπολογιστή (Vivibe, Google Gemini). Οι ρεαλιστικές εικόνες δεν είναι φωτογραφίες, δημιουργήθηκαν με τεχνητή νοημοσύνη (Google Gemini). Τα περισσότερα σκίτσα είναι Microsoft Fluent Emoji με την άδεια MIT παρακάτω· μερικά σχεδιάστηκαν με τεχνητή νοημοσύνη.",
-  "phHoi": "Ζητήστε από έναν ενήλικα να απαντήσει"
+  "phHoi": "Ζητήστε από έναν ενήλικα να απαντήσει",
+  "phConVat": "Ζώα που εμφανίζονται",
+  "phConVatND": "Κρύψτε τα ζώα που δεν θέλετε να βλέπει το παιδί σας. Δεν θα εμφανίζονται στα δώρα, στο κουίζ ούτε στη συλλογή.",
+  "phChonCon": "Επιλογή ζώων",
+  "phChonConND": "Αγγίξτε ένα ζώο για να το κρύψετε ή να το εμφανίσετε ξανά. Πρέπει να μείνουν τουλάχιστον 4.",
+  "phHienHet": "Εμφάνιση όλων"
  },
  {
   "ma": "ro",
@@ -621,7 +736,12 @@
   "phNutWeb": "Citiți politica de confidențialitate pe web",
   "phNguon": "Imagini și voci",
   "phNguonND": "Vocile sunt generate de computer (Vivibe, Google Gemini). Imaginile realiste nu sunt fotografii, ci au fost create cu AI (Google Gemini). Majoritatea desenelor sunt Microsoft Fluent Emoji, sub licența MIT de mai jos; unele au fost desenate cu AI.",
-  "phHoi": "Rugați un adult să răspundă pentru a continua"
+  "phHoi": "Rugați un adult să răspundă pentru a continua",
+  "phConVat": "Animale afișate",
+  "phConVatND": "Ascundeți animalele pe care nu doriți să le vadă copilul. Ele nu vor apărea în cadouri, în ghicitori sau în colecție.",
+  "phChonCon": "Alegeți animalele",
+  "phChonConND": "Atingeți un animal pentru a-l ascunde sau a-l afișa din nou. Trebuie să rămână cel puțin 4.",
+  "phHienHet": "Afișează toate"
  },
  {
   "ma": "cs",
@@ -647,6 +767,11 @@
   "phNutWeb": "Přečíst zásady ochrany soukromí na webu",
   "phNguon": "Obrázky a hlasy",
   "phNguonND": "Hlasy vytvořil počítač (Vivibe, Google Gemini). Realistické obrázky nejsou fotografie, vytvořila je umělá inteligence (Google Gemini). Většina kreseb je Microsoft Fluent Emoji pod níže uvedenou licencí MIT; některé nakreslila umělá inteligence.",
-  "phHoi": "Požádejte dospělého o odpověď"
+  "phHoi": "Požádejte dospělého o odpověď",
+  "phConVat": "Zobrazená zvířátka",
+  "phConVatND": "Skryjte zvířátka, která dítě nemá vidět. Neobjeví se v dárcích, v hádankách ani ve sbírce.",
+  "phChonCon": "Vybrat zvířátka",
+  "phChonConND": "Ťuknutím zvířátko skryjete nebo znovu zobrazíte. Musí zůstat alespoň 4.",
+  "phHienHet": "Zobrazit vše"
  }
 ]

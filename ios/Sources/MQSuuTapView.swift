@@ -11,11 +11,11 @@ struct MQSuuTapView: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            MQChuTo(chu: "\(MQDongVat.tatCa.filter { kho.daMo.contains($0.id) }.count) / \(MQDongVat.tatCa.count)", co: 28)
+            MQChuTo(chu: "\(kho.hien.filter { kho.daMo.contains($0.id) }.count) / \(kho.hien.count)", co: 28)
                 .padding(.top, 6)
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 88 * MQ.k), spacing: 12)], spacing: 12) {
-                    ForEach(MQDongVat.tatCa) { con in o(con) }
+                    ForEach(kho.hien) { con in o(con) }
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)

@@ -2,11 +2,17 @@ import SwiftUI
 import UIKit
 
 /// Trang cho phụ huynh: app làm gì, quyền riêng tư, nguồn hình + giọng. Link ra ngoài duy nhất (chính sách trên web) nằm sau một
-/// phép nhân — luật mục Trẻ em của App Store và chương trình Gia đình của Google Play.
+/// phép nhân, chỗ ẩn con vật cũng vậy (bé không tự bấm được) — luật mục Trẻ em của App Store và chương trình Gia đình của Google Play.
 struct MQPhuHuynhView: View {
     let ngu: MQNgu
+    let that: Bool
+    @EnvironmentObject private var kho: MQKho
     @Environment(\.dismiss) private var dismiss
-    @State private var hoiTinh = false
+    @State private var hoi: Viec?
+    @State private var chonCon = false
+
+    /// Việc phải giải phép nhân mới làm được.
+    private enum Viec { case web, chonCon }
 
     static let linkRiengTu = URL(string: "https://api.denncoffee.com/privacy/animal-gifts.html")!
 
@@ -25,16 +31,10 @@ struct MQPhuHuynhView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     muc("Animal Gifts", ngu.phGioiThieu)
+                    muc(ngu.phConVat, ngu.phConVatND)
+                    nut("\(ngu.phChonCon) (\(kho.hien.count) / \(MQDongVat.tatCa.count))") { hoi = .chonCon }
                     muc(ngu.phRiengTu, ngu.phRiengTuND)
-                    Button { hoiTinh = true } label: {
-                        Text(ngu.phNutWeb)
-                            .font(.system(size: 16 * MQ.k, weight: .bold, design: .rounded))
-                            .foregroundStyle(Color.white)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 12)
-                            .background(Capsule().fill(MQ.do_))
-                    }
-                    .buttonStyle(.plain)
+                    nut(ngu.phNutWeb) { hoi = .web }
                     muc(ngu.phNguon, ngu.phNguonND)
                     Text(verbatim: Self.giayPhep).font(.system(size: 11 * MQ.k, design: .monospaced)).foregroundStyle(Color.gray)
                         .environment(\.layoutDirection, .leftToRight)
@@ -46,9 +46,32 @@ struct MQPhuHuynhView: View {
             }
         }
         .background(Color.white.ignoresSafeArea())
-        .overlay { if hoiTinh { MQHoiPhuHuynh(chu: ngu.phHoi, dong: { hoiTinh = false }) { hoiTinh = false; UIApplication.shared.open(Self.linkRiengTu) } } }
+        .overlay {
+            if let viec = hoi {
+                MQHoiPhuHuynh(chu: ngu.phHoi, dong: { hoi = nil }) {
+                    hoi = nil
+                    switch viec {
+                    case .web: UIApplication.shared.open(Self.linkRiengTu)
+                    case .chonCon: chonCon = true
+                    }
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $chonCon) { MQChonConView(ngu: ngu, that: that).environmentObject(kho) }
         .environment(\.layoutDirection, ngu.phaiSangTrai ? .rightToLeft : .leftToRight)
         .preferredColorScheme(.light)
+    }
+
+    private func nut(_ chu: String, _ lam: @escaping () -> Void) -> some View {
+        Button(action: lam) {
+            Text(chu)
+                .font(.system(size: 16 * MQ.k, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+                .background(Capsule().fill(MQ.do_))
+        }
+        .buttonStyle(.plain)
     }
 
     private func muc(_ ten: String, _ nd: String) -> some View {

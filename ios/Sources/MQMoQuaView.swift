@@ -112,7 +112,7 @@ struct MQMoQuaView: View {
     }
 
     private func mo() {
-        guard let moi = tui.boc(that: that) else { return }
+        guard let moi = tui.boc(that: that, an: kho.an) else { return }
         // Vừa đủ để con vật nhảy ra và bắt đầu đọc tên; đóng sớm hơn nữa thì tên vẫn đọc nốt.
         khoa(1)
         con = moi

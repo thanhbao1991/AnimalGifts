@@ -6,6 +6,7 @@ struct MQDoBeView: View {
     let ngu: MQNgu
     let that: Bool
     @EnvironmentObject private var am: MQAm
+    @EnvironmentObject private var kho: MQKho
     @State private var tui = MQTui()
     @State private var cau: MQCauDo?
     @State private var daSai: Set<String> = []
@@ -104,12 +105,12 @@ struct MQDoBeView: View {
 
     private func cauMoi(tre: Double) {
         henCau?.cancel()
-        guard let dap = tui.boc(that: that) else { return }
+        guard let dap = tui.boc(that: that, an: kho.an) else { return }
         withAnimation(.easeInOut(duration: 0.25)) {
             dung = false
             daSai = []
             rung = [:]
-            cau = MQCauDo(dap: dap, that: that)
+            cau = MQCauDo(dap: dap, that: that, an: kho.an)
         }
         am.doc(dap, ngu, tre: tre)
     }

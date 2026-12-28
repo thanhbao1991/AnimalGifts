@@ -56,14 +56,43 @@ el|Για γονείς|Κλείσιμο|Το παιδί αγγίζει το δώ
 ro|Pentru părinți|Închide|Copilul atinge cadoul, întâlnește un animal și îi aude numele. Atingeți oriunde pentru a închide cutia, apoi atingeți din nou pentru a deschide alta. Pentru a auzi din nou un nume, mergeți la „Animalele mele” și atingeți animalul. Atingeți un steag pentru a schimba limba. Gratuit și funcționează fără internet.|Confidențialitate|Fără reclame, fără cumpărături, fără autentificare. Aplicația nu colectează și nu trimite nicio informație. Opțiunile și animalele întâlnite sunt salvate doar pe acest dispozitiv și se șterg odată cu aplicația.|Citiți politica de confidențialitate pe web|Imagini și voci|Vocile sunt generate de computer (Vivibe, Google Gemini). Imaginile realiste nu sunt fotografii, ci au fost create cu AI (Google Gemini). Majoritatea desenelor sunt Microsoft Fluent Emoji, sub licența MIT de mai jos; unele au fost desenate cu AI.|Rugați un adult să răspundă pentru a continua
 cs|Pro rodiče|Zavřít|Dítě ťukne na dárek, potká zvířátko a uslyší jeho jméno. Ťuknutím kamkoli se krabice zavře a dalším ťuknutím se otevře nová. Jméno si znovu poslechnete v sekci „Moje zvířátka“ ťuknutím na zvířátko. Ťuknutím na vlajku změníte jazyk. Zdarma a bez internetu.|Soukromí|Bez reklam, bez nákupů, bez přihlášení. Aplikace neshromažďuje ani neodesílá žádné informace. Vaše volby a poznaná zvířátka se ukládají jen v tomto zařízení a po smazání aplikace zmizí.|Přečíst zásady ochrany soukromí na webu|Obrázky a hlasy|Hlasy vytvořil počítač (Vivibe, Google Gemini). Realistické obrázky nejsou fotografie, vytvořila je umělá inteligence (Google Gemini). Většina kreseb je Microsoft Fluent Emoji pod níže uvedenou licencí MIT; některé nakreslila umělá inteligence.|Požádejte dospělého o odpověď
 """
+# Chỗ phụ huynh ẩn con vật (chỉ iOS có, 28/12/2026).
+AN = """
+vi|Con vật được hiện|Ẩn những con phụ huynh không muốn bé thấy. Con đã ẩn sẽ không có trong hộp quà, câu đố và bộ sưu tập.|Chọn con vật|Chạm vào con vật để ẩn hoặc hiện lại. Phải để lại ít nhất 4 con.|Hiện tất cả
+en|Animals shown|Hide any animal you do not want your child to see. Hidden animals will not appear in gifts, the quiz or the collection.|Choose animals|Tap an animal to hide it or show it again. At least 4 must stay on.|Show all
+zh|显示的动物|可以隐藏不想让孩子看到的动物。隐藏后，它们不会出现在礼物盒、猜谜和收藏中。|选择动物|点击动物即可隐藏或重新显示。至少要保留4只。|全部显示
+es|Animales visibles|Oculta los animales que no quieras que vea tu hijo. No aparecerán en los regalos, las adivinanzas ni la colección.|Elegir animales|Toca un animal para ocultarlo o volver a mostrarlo. Deben quedar al menos 4.|Mostrar todos
+hi|दिखने वाले जानवर|जो जानवर आप बच्चे को नहीं दिखाना चाहते, उन्हें छिपा दें। छिपे हुए जानवर तोहफ़ों, पहेली और संग्रह में नहीं आएँगे।|जानवर चुनें|छिपाने या फिर से दिखाने के लिए जानवर को छुएँ। कम से कम 4 जानवर रहने चाहिए।|सभी दिखाएँ
+ar|الحيوانات الظاهرة|أخفِ أي حيوان لا تريد أن يراه طفلك. لن تظهر الحيوانات المخفية في الهدايا ولا في الأحجية ولا في المجموعة.|اختيار الحيوانات|المس الحيوان لإخفائه أو إظهاره من جديد. يجب أن تبقى 4 حيوانات على الأقل.|إظهار الكل
+pt|Animais exibidos|Oculte os animais que você não quer que a criança veja. Eles não vão aparecer nos presentes, no quiz nem na coleção.|Escolher animais|Toque em um animal para ocultar ou mostrar de novo. Pelo menos 4 devem ficar visíveis.|Mostrar todos
+ru|Какие звери показываются|Скройте животных, которых ребёнку лучше не видеть. Они не появятся в подарках, загадках и коллекции.|Выбрать животных|Нажмите на животное, чтобы скрыть его или показать снова. Должно остаться не меньше 4.|Показать всех
+ja|表示する動物|お子さまに見せたくない動物を非表示にできます。非表示の動物は、プレゼント、クイズ、ずかんに出てきません。|動物を選ぶ|動物をタッチすると、非表示と表示が切り替わります。4種類以上は残してください。|すべて表示
+de|Angezeigte Tiere|Blenden Sie Tiere aus, die Ihr Kind nicht sehen soll. Ausgeblendete Tiere erscheinen weder in den Geschenken noch im Quiz oder in der Sammlung.|Tiere auswählen|Auf ein Tier tippen, um es aus- oder wieder einzublenden. Mindestens 4 müssen bleiben.|Alle zeigen
+fr|Animaux affichés|Masquez les animaux que vous ne voulez pas montrer à votre enfant. Ils n’apparaîtront ni dans les cadeaux, ni dans le quiz, ni dans la collection.|Choisir les animaux|Touchez un animal pour le masquer ou l’afficher à nouveau. Il doit en rester au moins 4.|Tout afficher
+ko|표시되는 동물|아이에게 보여 주고 싶지 않은 동물을 숨길 수 있어요. 숨긴 동물은 선물, 퀴즈, 모음에 나오지 않아요.|동물 선택|동물을 누르면 숨기거나 다시 표시할 수 있어요. 4마리 이상은 남겨 두어야 해요.|모두 표시
+th|สัตว์ที่แสดง|ซ่อนสัตว์ที่คุณไม่อยากให้ลูกเห็นได้ สัตว์ที่ซ่อนไว้จะไม่ปรากฏในกล่องของขวัญ เกมทายสัตว์ และคอลเลกชัน|เลือกสัตว์|แตะตัวสัตว์เพื่อซ่อนหรือแสดงอีกครั้ง ต้องเหลืออย่างน้อย 4 ตัว|แสดงทั้งหมด
+id|Hewan yang ditampilkan|Sembunyikan hewan yang tidak ingin Anda perlihatkan kepada anak. Hewan itu tidak akan muncul di kado, tebak-tebakan, maupun koleksi.|Pilih hewan|Sentuh hewan untuk menyembunyikan atau menampilkannya lagi. Minimal 4 hewan harus tetap ada.|Tampilkan semua
+ms|Haiwan yang dipaparkan|Sembunyikan haiwan yang anda tidak mahu anak lihat. Haiwan itu tidak akan muncul dalam hadiah, teka-teki atau koleksi.|Pilih haiwan|Sentuh haiwan untuk menyembunyikan atau memaparkannya semula. Sekurang-kurangnya 4 mesti kekal.|Papar semua
+tl|Mga hayop na ipinapakita|Itago ang mga hayop na ayaw ninyong makita ng bata. Hindi lalabas ang mga ito sa regalo, hulaan, at koleksyon.|Pumili ng mga hayop|Pindutin ang hayop para itago o ipakita ulit. Hindi bababa sa 4 ang dapat matira.|Ipakita lahat
+tr|Gösterilen hayvanlar|Çocuğunuzun görmesini istemediğiniz hayvanları gizleyin. Gizlenen hayvanlar hediyelerde, bilmecede ve koleksiyonda çıkmaz.|Hayvanları seç|Gizlemek veya yeniden göstermek için hayvana dokunun. En az 4 hayvan kalmalıdır.|Tümünü göster
+it|Animali mostrati|Nascondi gli animali che non vuoi far vedere al bambino. Non compariranno nei regali, negli indovinelli né nella collezione.|Scegli gli animali|Tocca un animale per nasconderlo o mostrarlo di nuovo. Devono restarne almeno 4.|Mostra tutti
+pl|Pokazywane zwierzęta|Ukryj zwierzęta, których dziecko nie powinno widzieć. Nie pojawią się w prezentach, zagadkach ani w kolekcji.|Wybierz zwierzęta|Dotknij zwierzęcia, aby je ukryć lub pokazać ponownie. Muszą zostać co najmniej 4.|Pokaż wszystkie
+uk|Які звірі показуються|Приховайте тварин, яких дитині краще не бачити. Вони не з’являться в подарунках, загадках і колекції.|Вибрати тварин|Торкніться тварини, щоб приховати її або показати знову. Має залишитися щонайменше 4.|Показати всіх
+nl|Getoonde dieren|Verberg dieren die je kind niet hoeft te zien. Ze verschijnen niet in de cadeaus, de quiz of de verzameling.|Dieren kiezen|Tik op een dier om het te verbergen of weer te tonen. Er moeten er minstens 4 overblijven.|Alles tonen
+sv|Djur som visas|Dölj djur som du inte vill att barnet ska se. De dyker inte upp i presenterna, gissningsleken eller samlingen.|Välj djur|Tryck på ett djur för att dölja det eller visa det igen. Minst 4 måste vara kvar.|Visa alla
+el|Ζώα που εμφανίζονται|Κρύψτε τα ζώα που δεν θέλετε να βλέπει το παιδί σας. Δεν θα εμφανίζονται στα δώρα, στο κουίζ ούτε στη συλλογή.|Επιλογή ζώων|Αγγίξτε ένα ζώο για να το κρύψετε ή να το εμφανίσετε ξανά. Πρέπει να μείνουν τουλάχιστον 4.|Εμφάνιση όλων
+ro|Animale afișate|Ascundeți animalele pe care nu doriți să le vadă copilul. Ele nu vor apărea în cadouri, în ghicitori sau în colecție.|Alegeți animalele|Atingeți un animal pentru a-l ascunde sau a-l afișa din nou. Trebuie să rămână cel puțin 4.|Afișează toate
+cs|Zobrazená zvířátka|Skryjte zvířátka, která dítě nemá vidět. Neobjeví se v dárcích, v hádankách ani ve sbírce.|Vybrat zvířátka|Ťuknutím zvířátko skryjete nebo znovu zobrazíte. Musí zůstat alespoň 4.|Zobrazit vše
+"""
 # Chữ thường tên con vật khi chen vào giữa câu đố (Đức viết hoa danh từ, câu chỉ có tên thì giữ nguyên hoa).
 THUONG = {'en', 'id', 'ms', 'tl', 'ru', 'uk', 'pl', 'cs'}
 K1 = 'ten co moQua doBe suuTap cham hinhVe hinhThat nhac phuHuynh chonTieng dongHop hoi'.split()
 K2 = 'phTieuDe phDong phGioiThieu phRiengTu phRiengTuND phNutWeb phNguon phNguonND phHoi'.split()
+K3 = 'phConVat phConVatND phChonCon phChonConND phHienHet'.split()
 doc = lambda s, k: {x[0]: dict(zip(k, x[1:], strict=True)) for x in (l.split('|') for l in s.strip().splitlines())}
-a, b = doc(NGAN, K1), doc(PH, K2)
-assert a.keys() == b.keys() and len(a) == 25
-ra = [dict(ma=m, **a[m], hoiThuong=m in THUONG, **b[m]) for m in a]
+a, b, c = doc(NGAN, K1), doc(PH, K2), doc(AN, K3)
+assert a.keys() == b.keys() == c.keys() and len(a) == 25
+ra = [dict(ma=m, **a[m], hoiThuong=m in THUONG, **b[m], **c[m]) for m in a]
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'chung', 'MQChu.json')
 json.dump(ra, open(p, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 print(len(ra), 'tiếng', os.path.getsize(p))

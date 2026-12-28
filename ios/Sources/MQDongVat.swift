@@ -12,6 +12,7 @@ struct MQNgu: Decodable, Equatable, Identifiable {
     private let hoi: String
     private let hoiThuong: Bool
     let phTieuDe, phDong, phGioiThieu, phRiengTu, phRiengTuND, phNutWeb, phNguon, phNguonND, phHoi: String
+    let phConVat, phConVatND, phChonCon, phChonConND, phHienHet: String
 
     var id: String { ma }
     var phaiSangTrai: Bool { ma == "ar" }
@@ -74,9 +75,9 @@ struct MQDongVat: Decodable, Equatable, Identifiable {
         return ds
     }()
 
-    /// Các con dùng được với kiểu hình đang chọn.
-    static func dung(that: Bool) -> [MQDongVat] {
-        that ? tatCa.filter(\.that) : tatCa
+    /// Các con dùng được với kiểu hình đang chọn, bỏ những con phụ huynh đã ẩn (`MQKho.an`).
+    static func dung(that: Bool, an: Set<String> = []) -> [MQDongVat] {
+        tatCa.filter { (!that || $0.that) && !an.contains($0.id) }
     }
 }
 
@@ -85,10 +86,10 @@ struct MQTui {
     private var conLai: [MQDongVat] = []
     private var vuaRa: MQDongVat?
 
-    mutating func boc(that: Bool) -> MQDongVat? {
-        if that { conLai.removeAll { !$0.that } }
+    mutating func boc(that: Bool, an: Set<String> = []) -> MQDongVat? {
+        conLai.removeAll { (that && !$0.that) || an.contains($0.id) }
         if conLai.isEmpty {
-            conLai = MQDongVat.dung(that: that).shuffled()
+            conLai = MQDongVat.dung(that: that, an: an).shuffled()
             if conLai.count > 1, conLai.last == vuaRa { conLai.swapAt(0, conLai.count - 1) }
         }
         guard let con = conLai.popLast() else { return nil }
@@ -102,9 +103,9 @@ struct MQCauDo: Equatable {
     let dap: MQDongVat
     let chon: [MQDongVat]
 
-    init(dap: MQDongVat, that: Bool) {
+    init(dap: MQDongVat, that: Bool, an: Set<String> = []) {
         self.dap = dap
-        let khac = MQDongVat.dung(that: that).filter { $0 != dap }.shuffled().prefix(3)
+        let khac = MQDongVat.dung(that: that, an: an).filter { $0 != dap }.shuffled().prefix(3)
         chon = (Array(khac) + [dap]).shuffled()
     }
 }

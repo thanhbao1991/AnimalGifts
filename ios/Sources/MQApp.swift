@@ -45,15 +45,50 @@ enum MQTab: String, CaseIterable {
     }
 }
 
-/// Các con bé đã mở được — lưu trên máy.
+/// Các con bé đã mở được + các con phụ huynh đã ẩn — lưu trên máy.
 @MainActor
 final class MQKho: ObservableObject {
     private static let khoa = "mq.daMo"
-    @Published private(set) var daMo = Set(UserDefaults.standard.stringArray(forKey: MQKho.khoa) ?? [])
+    private static let khoaAn = "mq.an"
+    /// Câu đố cần 4 hình khác nhau → luôn phải còn ít nhất chừng này con.
+    static let itNhat = 4
+
+    private let luu: UserDefaults
+    @Published private(set) var daMo: Set<String>
+    /// Phụ huynh ẩn (chủ quán 28/12/2026): không ra trong hộp quà, câu đố, bộ sưu tập. Lưu con ẨN chứ không lưu con hiện → bản sau thêm
+    /// con mới thì con mới tự hiện.
+    @Published private(set) var an: Set<String>
+
+    init(luu: UserDefaults = .standard) {
+        self.luu = luu
+        daMo = Set(luu.stringArray(forKey: Self.khoa) ?? [])
+        let cu = Set(luu.stringArray(forKey: Self.khoaAn) ?? [])
+        an = MQDongVat.dung(that: true, an: cu).count >= Self.itNhat ? cu : []
+    }
+
+    var hien: [MQDongVat] { MQDongVat.dung(that: false, an: an) }
 
     func them(_ con: MQDongVat) {
         guard daMo.insert(con.id).inserted else { return }
-        UserDefaults.standard.set(daMo.sorted(), forKey: Self.khoa)
+        luu.set(daMo.sorted(), forKey: Self.khoa)
+    }
+
+    /// Ẩn ↔ hiện một con. Trả false khi không ẩn được nữa vì chỉ còn `itNhat` con.
+    func doiAn(_ con: MQDongVat) -> Bool {
+        var moi = an
+        if moi.remove(con.id) == nil {
+            moi.insert(con.id)
+            guard MQDongVat.dung(that: true, an: moi).count >= Self.itNhat else { return false }
+        }
+        datAn(moi)
+        return true
+    }
+
+    func hienHet() { datAn([]) }
+
+    private func datAn(_ moi: Set<String>) {
+        an = moi
+        luu.set(moi.sorted(), forKey: Self.khoaAn)
     }
 }
 
@@ -70,6 +105,8 @@ struct MQManChinh: View {
     @AppStorage("mq.tab") private var tab = MQTab.moQua
     @State private var phuHuynh = false
     @State private var chonNgu = false
+    @State private var anTruoc: Set<String> = []
+    @State private var luotMan = 0
     private let moSan: MQDongVat?
 
     /// `moSan` chỉ dùng khi chụp ảnh giới thiệu: hộp đã mở sẵn một con.
@@ -95,6 +132,7 @@ struct MQManChinh: View {
                 case .suuTap: MQSuuTapView(ngu: ngu, that: hinhThat)
                 }
             }
+            .id(luotMan)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             hangCo
             thanhTab
@@ -122,9 +160,16 @@ struct MQManChinh: View {
             if pha == .active, !phuHuynh { am.batDau(nhac: nhac) } else { am.tamDung() }
         }
         .onChange(of: phuHuynh) { mo in
-            if mo { am.tamDung() } else { am.batDau(nhac: nhac) }
+            if mo {
+                anTruoc = kho.an
+                am.tamDung()
+            } else {
+                am.batDau(nhac: nhac)
+                // Vừa ẩn/hiện con vật: dựng lại màn đang chơi, để con vừa ẩn không còn nằm trong hộp đang mở hay câu đố đang hỏi.
+                if kho.an != anTruoc { luotMan += 1 }
+            }
         }
-        .fullScreenCover(isPresented: $phuHuynh) { MQPhuHuynhView(ngu: ngu) }
+        .fullScreenCover(isPresented: $phuHuynh) { MQPhuHuynhView(ngu: ngu, that: hinhThat).environmentObject(kho) }
     }
 
     private var thanhTren: some View {
