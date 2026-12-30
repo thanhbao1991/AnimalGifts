@@ -24,6 +24,10 @@ on:
         description: "Chụp trên máy nào"
         type: string
         default: '["iphone","ipad"]'
+      quay:
+        description: "CHỈ quay video đi qua mọi màn (gửi người duyệt App Store)"
+        type: boolean
+        default: false
       do_treo:
         description: "CHỈ đo tắt/mở app liên tục xem có đứng màn không"
         type: boolean
@@ -56,7 +60,7 @@ jobs:
           path: ios/anh
 
   test:
-    if: ${{ !inputs.do_treo && !inputs.chup }}
+    if: ${{ !inputs.do_treo && !inputs.chup && !inputs.quay }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -71,7 +75,7 @@ jobs:
 
   # Chạm thật trên máy ảo, có ảnh từng bước.
   cham:
-    if: ${{ !inputs.do_treo && !inputs.chup }}
+    if: ${{ !inputs.do_treo && !inputs.chup && !inputs.quay }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -92,6 +96,36 @@ jobs:
         with:
           name: cham
           path: /tmp/cham
+
+  quay:
+    if: ${{ inputs.quay }}
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v7
+      - name: Chọn Xcode 26 + XcodeGen
+        run: bash ../tools/ci_chuan_bi.sh
+      - name: Quay
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/quay
+          UDID=$(xcrun simctl list devices available | grep -m1 -E 'iPhone [0-9]+ \(' | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          C="-project AnimalGifts.xcodeproj -scheme ChamThu -derivedDataPath build CODE_SIGNING_ALLOWED=NO -only-testing:AnimalGiftsUITests/QuayVideoTests"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" > /dev/null
+          xcodebuild build-for-testing $C -destination "id=$UDID" > /tmp/quay/log-build.txt 2>&1 || { tail -60 /tmp/quay/log-build.txt; exit 1; }
+          # Chạy nháp một lần cho nóng máy ảo, rồi xoá app để lần quay bắt đầu như mới cài.
+          touch /tmp/quay-video
+          xcodebuild test-without-building $C -destination "id=$UDID" > /tmp/quay/log-nhap.txt 2>&1 || true
+          xcrun simctl uninstall "$UDID" com.denncoffee.animalgifts || true
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force /tmp/quay/video.mp4 & P=$!
+          KQ=0; xcodebuild test-without-building $C -destination "id=$UDID" > /tmp/quay/log.txt 2>&1 || KQ=1
+          kill -INT $P; wait $P || true
+          grep -E 'error:|Test Case|Executed' /tmp/quay/log.txt || true
+          exit $KQ
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: quay
+          path: /tmp/quay
 
   chup:
     if: ${{ github.event_name == 'push' || inputs.chup }}
