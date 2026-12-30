@@ -11,7 +11,7 @@ final class QuayVideoTests: XCTestCase {
         func nut(_ ten: String) -> XCUIElement { app.buttons[ten].firstMatch }
         func bam(_ ten: String, _ nghi: UInt32 = 3) {
             XCTAssertTrue(nut(ten).waitForExistence(timeout: 90), "Không thấy nút \(ten)")
-            nut(ten).tap()
+            (app.buttons.matching(identifier: ten).allElementsBoundByIndex.last(where: { $0.isHittable }) ?? nut(ten)).tap()
             sleep(nghi)
         }
         func diem(_ y: CGFloat) -> XCUICoordinate { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: y)) }
@@ -23,7 +23,9 @@ final class QuayVideoTests: XCTestCase {
 
         XCTAssertTrue(nut("English").waitForExistence(timeout: 120))
         sleep(3)
-        bam("English")
+        // Lá cờ English ở màn chính nằm sẵn dưới lớp chọn tiếng, trùng nhãn → chạm theo toạ độ ô đầu của bảng chọn.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.26, dy: 0.285)).tap()
+        sleep(3)
         for _ in 0..<2 {
             XCTAssertTrue(nut("Tap the gift!").waitForExistence(timeout: 60))
             diem(0.5).tap(); sleep(4)
