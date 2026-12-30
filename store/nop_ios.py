@@ -14,7 +14,7 @@ from asc_api import token  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8"); sys.stderr.reconfigure(encoding="utf-8")
 GOC = "https://api.appstoreconnect.apple.com"
-BUNDLE, PHIEN_BAN = "com.denncoffee.animalgifts", "1.0.0"
+BUNDLE, PHIEN_BAN = "com.denncoffee.animalgifts", "1.1.0"
 DAT_HANG = "6818861243"
 WEB = "https://api.denncoffee.com/{}/animal-gifts.html"
 CHU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mo-ta.json"), encoding="utf-8"))
@@ -53,7 +53,7 @@ def app():
 
 def phien_ban(a):
     ds = goi("GET", f"/v1/apps/{a}/appStoreVersions", limit=5)["data"]
-    ds = [v for v in ds if v["attributes"]["versionString"] == PHIEN_BAN] or [v for v in ds if v["attributes"]["appStoreState"] == "PREPARE_FOR_SUBMISSION"]
+    ds = [v for v in ds if v["attributes"]["versionString"] == PHIEN_BAN] or [v for v in ds if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "REJECTED", "DEVELOPER_REJECTED")]
     return ds[0]["id"] if ds else tao("appStoreVersions", {"platform": "IOS", "versionString": PHIEN_BAN}, {"app": ("apps", a)})["id"]
 
 
@@ -87,10 +87,11 @@ def ho_so():
     c = goi("GET", f"/v1/appStoreVersions/{vd}/appStoreReviewDetail")["data"]["attributes"]
     ghi = dict({k: c[k] for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")}, demoAccountRequired=False, notes=(
         "Animal Gifts is made for children aged 5 and under. It needs no sign-in and no network connection.\n"
-        "- Tap the gift box to open it, tap the animal to hear its name again, tap the box to close it.\n"
+        "- Tap anywhere to open the gift box and hear the animal's name; tap again to close it. To hear a name again, open My animals.\n"
+        "- The app has no user-generated content and no AI generation: no prompts, uploads, accounts, chat or sharing. All 90 animals are fixed files in the app.\n"
         "- The gifts are free and unlimited; nothing can be bought.\n"
-        "- For parents: press and hold the round info button (top right) for one second. The only external link (our privacy policy) is there, behind a multiplication question.\n"
-        "- The realistic pictures are AI-generated and the voices are synthesized; both are bundled with the app and described on the parents page."))
+        "- For parents: press and hold the round info button (top right) for one second. The only external link (our privacy policy) is there, behind a multiplication question. Parents can also hide animals there.\n"
+        "- The realistic pictures were made with AI tools during development and the voices are synthesized; both are bundled with the app and described on the parents page."))
     cu = goi("GET", f"/v1/appStoreVersions/{v}/appStoreReviewDetail", bo_qua=(404,))
     if cu and cu.get("data"): sua("appStoreReviewDetails", cu["data"]["id"], **ghi)
     else: tao("appStoreReviewDetails", ghi, {"appStoreVersion": ("appStoreVersions", v)})
