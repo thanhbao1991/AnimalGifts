@@ -17,6 +17,8 @@ targets:
     sources:
       - path: Sources
       - path: ../chung
+        excludes: [MQChu.json]   # chữ của bản Android; iOS dùng Chu/MQChu.json
+      - path: Chu
     info:
       path: Sources/Info.plist
       properties:

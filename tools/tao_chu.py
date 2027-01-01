@@ -1,4 +1,4 @@
-"""Chữ giao diện 25 tiếng → chung/MQChu.json (iOS + Android dùng chung). python tools/tao_chu.py
+"""Chữ giao diện 25 tiếng → chung/MQChu.json (Android) + ios/Chu/MQChu.json (iOS, khác nhau ở RIENG_IOS). python tools/tao_chu.py
 Thứ tự cột phần ngắn: mã | tên tiếng | mã cờ | mở quà | đố bé | sưu tập | chạm hộp | hình vẽ | hình thật | nhạc | nút phụ huynh | chọn ngôn ngữ | đóng hộp | câu đố ({} = tên)
 Phần phụ huynh: tiêu đề | đóng | giới thiệu | riêng tư | nội dung riêng tư | nút xem web | nguồn | nội dung nguồn | hỏi người lớn"""
 import json, os
@@ -93,6 +93,10 @@ doc = lambda s, k: {x[0]: dict(zip(k, x[1:], strict=True)) for x in (l.split('|'
 a, b, c = doc(NGAN, K1), doc(PH, K2), doc(AN, K3)
 assert a.keys() == b.keys() == c.keys() and len(a) == 25
 ra = [dict(ma=m, **a[m], hoiThuong=m in THUONG, **b[m], **c[m]) for m in a]
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'chung', 'MQChu.json')
-json.dump(ra, open(p, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
-print(len(ra), 'tiếng', os.path.getsize(p))
+# Câu chỉ đổi ở bản iOS: {mã tiếng: {khoá: câu}}. Bản Android còn hình Fluent Emoji nên giữ câu cũ.
+RIENG_IOS = {}
+goc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+for noi, ds in (('chung', ra), ('ios/Chu', [{**x, **RIENG_IOS.get(x['ma'], {})} for x in ra])):
+    p = os.path.join(goc, noi, 'MQChu.json')
+    json.dump(ds, open(p, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+    print(noi, len(ds), 'tiếng', os.path.getsize(p))
