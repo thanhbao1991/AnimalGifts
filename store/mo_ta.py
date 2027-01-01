@@ -2,7 +2,8 @@
 
 Mỗi tiếng: dòng phụ App Store (≤30) | mô tả ngắn Google Play (≤80) | từ khoá App Store (≤100) | mở đầu + 7 gạch đầu dòng + câu cuối.
 Tên app giữ nguyên tiếng Anh ở mọi nước (chủ quán 27/12/2026). Tránh chữ "game": app nằm ở mục Giáo dục + Trẻ em.
-Câu cuối nói rõ hình giống thật và giọng đọc do máy tạo — giữ lại khi sửa.
+Câu cuối nói rõ hình và giọng đọc do máy tạo — giữ lại khi sửa. App Store dùng câu cuối ở CUOI_IOS (mọi hình con vật do AI vẽ);
+Google Play giữ câu cuối trong CHU vì bản Android còn hình Fluent Emoji.
 """
 import json, os, sys
 
@@ -316,6 +317,33 @@ Funguje offline, bez reklam, nákupů, přihlášení a sběru dat
 Realistické obrázky vytvořila AI a hlasy počítač.""",
 }
 
+# Câu cuối riêng của App Store (chủ quán duyệt 01/01/2027).
+CUOI_IOS = dict(l.split("|") for l in """en|The animal pictures are AI-generated and the voices are computer-generated.
+vi|Hình con vật do AI vẽ, giọng đọc do máy tạo.
+zh|动物图片由AI生成,语音由电脑合成。
+es|Las imágenes de los animales están creadas con IA y las voces están generadas por ordenador.
+hi|जानवरों की तस्वीरें AI से बनी हैं और आवाज़ें कंप्यूटर से बनी हैं।
+ar|صور الحيوانات مولّدة بالذكاء الاصطناعي والأصوات مولّدة بالحاسوب.
+pt|As imagens dos animais são geradas por IA e as vozes são geradas por computador.
+ru|Изображения животных созданы ИИ, голоса созданы компьютером.
+ja|動物の絵はAIで作成し、声はコンピューターで合成しています。
+de|Die Tierbilder sind KI-generiert, die Stimmen sind computergeneriert.
+fr|Les images d'animaux sont générées par IA et les voix par ordinateur.
+ko|동물 그림은 AI로 만들었고 목소리는 컴퓨터로 합성했어요.
+th|ภาพสัตว์สร้างด้วย AI และเสียงอ่านสร้างด้วยคอมพิวเตอร์
+id|Gambar hewan dibuat dengan AI dan suaranya dibuat oleh komputer.
+ms|Gambar haiwan dijana oleh AI dan suara dijana oleh komputer.
+tl|Gawa ng AI ang mga larawan ng hayop at gawa ng computer ang mga boses.
+tr|Hayvan resimleri yapay zekâyla, sesler bilgisayarla üretilmiştir.
+it|Le immagini degli animali sono generate dall'IA e le voci dal computer.
+pl|Obrazki zwierząt wygenerowała AI, a głosy komputer.
+uk|Зображення тварин створено ШІ, голоси створено комп'ютером.
+nl|De dierenplaatjes zijn met AI gemaakt en de stemmen door de computer.
+sv|Djurbilderna är AI-genererade och rösterna är datorgenererade.
+el|Οι εικόνες των ζώων δημιουργήθηκαν με ΤΝ και οι φωνές από υπολογιστή.
+ro|Imaginile cu animale sunt generate de AI, iar vocile de calculator.
+cs|Obrázky zvířat vytvořila AI a hlasy počítač.""".splitlines())
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ra, loi = {}, 0
@@ -326,8 +354,8 @@ if __name__ == "__main__":
             if len(s) > gh and not (ma == "tl" and ten == "dòng phụ"): loi += 1; print(f"{ma} {ten} {len(s)}/{gh}: {s}")
         if len(gach) != 7: loi += 1; print(ma, "thiếu dòng", len(gach))
         ra[ma] = dict(appStore=MA[ma][0], play=MA[ma][1], ten=TEN, phu=phu, ngan=ngan, tuKhoa=tu,
-                      moTa=mo + "\n\n" + "\n".join("• " + g for g in gach) + "\n\n" + cuoi)
-    assert set(ra) == set(MA)
+                      **{k: mo + "\n\n" + "\n".join("• " + g for g in gach) + "\n\n" + c for k, c in (("moTa", CUOI_IOS[ma]), ("moTaPlay", cuoi))})
+    assert set(ra) == set(MA) == set(CUOI_IOS)
     if loi: sys.exit(f"{loi} chỗ quá dài")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mo-ta.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(ra, f, ensure_ascii=False, indent=1)

@@ -39,7 +39,7 @@ def ho_so(thu_muc):
                                           "contactWebsite": "https://api.denncoffee.com/support/animal-gifts.html"})
     for ma, x in CHU.items():
         t = x["play"]
-        p.call("PUT", f"/edits/{e}/listings/{t}", {"language": t, "title": x["ten"], "shortDescription": x["ngan"], "fullDescription": x["moTa"]})
+        p.call("PUT", f"/edits/{e}/listings/{t}", {"language": t, "title": x["ten"], "shortDescription": x["ngan"], "fullDescription": x["moTaPlay"]})
         anh = sorted(glob.glob(f"{thu_muc}/{ma}-[1-5].png"))
         if anh: day_anh(e, t, "phoneScreenshots", anh)
         print(t, len(anh), "ảnh", flush=True)
