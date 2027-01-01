@@ -23,7 +23,7 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Animal Gifts
-        CFBundleShortVersionString: "1.1.0"
+        CFBundleShortVersionString: "1.2.0"
         CFBundleVersion: "1"
         CFBundleLocalizations: [en, vi, zh-Hans, es, hi, ar, pt-BR, ru, ja, de, fr, ko, th, id, ms, fil, tr, it, pl, uk, nl, sv, el, ro, cs]
         LSRequiresIPhoneOS: true
