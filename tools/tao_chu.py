@@ -94,7 +94,35 @@ a, b, c = doc(NGAN, K1), doc(PH, K2), doc(AN, K3)
 assert a.keys() == b.keys() == c.keys() and len(a) == 25
 ra = [dict(ma=m, **a[m], hoiThuong=m in THUONG, **b[m], **c[m]) for m in a]
 # Câu chỉ đổi ở bản iOS: {mã tiếng: {khoá: câu}}. Bản Android còn hình Fluent Emoji nên giữ câu cũ.
-RIENG_IOS = {}
+NGUON_IOS = """
+vi|Giọng đọc do máy tạo (Vivibe, Google Gemini). Tất cả hình con vật đều do AI vẽ (Google Gemini), không phải ảnh chụp.
+en|Voices are computer-generated (Vivibe, Google Gemini). All animal pictures were created with AI (Google Gemini). They are not photographs.
+zh|声音由计算机生成（Vivibe、Google Gemini）。所有动物图片均由 AI（Google Gemini）生成，并非照片。
+es|Las voces están generadas por ordenador (Vivibe, Google Gemini). Todas las imágenes de animales se crearon con IA (Google Gemini). No son fotos.
+hi|आवाज़ें कंप्यूटर से बनाई गई हैं (Vivibe, Google Gemini)। जानवरों की सभी तस्वीरें AI (Google Gemini) से बनाई गई हैं। वे फ़ोटो नहीं हैं।
+ar|الأصوات مولّدة بالحاسوب (Vivibe وGoogle Gemini). جميع صور الحيوانات أُنشئت بالذكاء الاصطناعي (Google Gemini)، وليست صورًا فوتوغرافية.
+pt|As vozes são geradas por computador (Vivibe, Google Gemini). Todas as imagens de animais foram criadas com IA (Google Gemini). Não são fotos.
+ru|Голоса созданы компьютером (Vivibe, Google Gemini). Все изображения животных созданы ИИ (Google Gemini). Это не фотографии.
+ja|音声はコンピューターで作成しています（Vivibe、Google Gemini）。動物の絵はすべて AI（Google Gemini）で作成したもので、写真ではありません。
+de|Die Stimmen sind computergeneriert (Vivibe, Google Gemini). Alle Tierbilder wurden mit KI erstellt (Google Gemini). Es sind keine Fotos.
+fr|Les voix sont générées par ordinateur (Vivibe, Google Gemini). Toutes les images d’animaux ont été créées par IA (Google Gemini). Ce ne sont pas des photos.
+ko|목소리는 컴퓨터로 만들었습니다(Vivibe, Google Gemini). 동물 그림은 모두 AI(Google Gemini)로 만들었으며 사진이 아닙니다.
+th|เสียงสร้างด้วยคอมพิวเตอร์ (Vivibe, Google Gemini) ภาพสัตว์ทั้งหมดสร้างด้วย AI (Google Gemini) ไม่ใช่ภาพถ่าย
+id|Suara dibuat oleh komputer (Vivibe, Google Gemini). Semua gambar hewan dibuat dengan AI (Google Gemini), bukan foto.
+ms|Suara dijana oleh komputer (Vivibe, Google Gemini). Semua gambar haiwan dihasilkan dengan AI (Google Gemini), bukan foto.
+tl|Gawa ng computer ang mga boses (Vivibe, Google Gemini). Ginawa gamit ang AI (Google Gemini) ang lahat ng larawan ng hayop. Hindi litrato ang mga ito.
+tr|Sesler bilgisayarla üretilmiştir (Vivibe, Google Gemini). Tüm hayvan resimleri yapay zekâ ile oluşturulmuştur (Google Gemini). Fotoğraf değildir.
+it|Le voci sono generate al computer (Vivibe, Google Gemini). Tutte le immagini di animali sono state create con l’IA (Google Gemini). Non sono foto.
+pl|Głosy wygenerował komputer (Vivibe, Google Gemini). Wszystkie obrazki zwierząt stworzyła sztuczna inteligencja (Google Gemini). To nie są zdjęcia.
+uk|Голоси створено комп’ютером (Vivibe, Google Gemini). Усі зображення тварин створено за допомогою ШІ (Google Gemini). Це не фотографії.
+nl|De stemmen zijn door een computer gemaakt (Vivibe, Google Gemini). Alle dierenplaatjes zijn met AI gemaakt (Google Gemini). Het zijn geen foto’s.
+sv|Rösterna är datorgenererade (Vivibe, Google Gemini). Alla djurbilder är skapade med AI (Google Gemini). De är inte foton.
+el|Οι φωνές δημιουργήθηκαν από υπολογιστή (Vivibe, Google Gemini). Όλες οι εικόνες των ζώων δημιουργήθηκαν με τεχνητή νοημοσύνη (Google Gemini). Δεν είναι φωτογραφίες.
+ro|Vocile sunt generate de computer (Vivibe, Google Gemini). Toate imaginile cu animale au fost create cu AI (Google Gemini). Nu sunt fotografii.
+cs|Hlasy vytvořil počítač (Vivibe, Google Gemini). Všechny obrázky zvířat vytvořila umělá inteligence (Google Gemini). Nejsou to fotografie.
+"""
+RIENG_IOS = {m: {'phNguonND': x} for m, x in (l.split('|') for l in NGUON_IOS.strip().splitlines())}
+assert RIENG_IOS.keys() == a.keys()
 goc = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 for noi, ds in (('chung', ra), ('ios/Chu', [{**x, **RIENG_IOS.get(x['ma'], {})} for x in ra])):
     p = os.path.join(goc, noi, 'MQChu.json')

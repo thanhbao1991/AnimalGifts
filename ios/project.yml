@@ -17,7 +17,7 @@ targets:
     sources:
       - path: Sources
       - path: ../chung
-        excludes: [MQChu.json]   # chữ của bản Android; iOS dùng Chu/MQChu.json
+        excludes: [MQChu.json, MQGiayPhepFluentEmoji.txt]   # của bản Android; iOS dùng Chu/MQChu.json và không còn hình Fluent
       - path: Chu
     info:
       path: Sources/Info.plist

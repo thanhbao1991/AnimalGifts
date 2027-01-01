@@ -36,8 +36,6 @@ struct MQPhuHuynhView: View {
                     muc(ngu.phRiengTu, ngu.phRiengTuND)
                     nut(ngu.phNutWeb) { hoi = .web }
                     muc(ngu.phNguon, ngu.phNguonND)
-                    Text(verbatim: Self.giayPhep).font(.system(size: 11 * MQ.k, design: .monospaced)).foregroundStyle(Color.gray)
-                        .environment(\.layoutDirection, .leftToRight)
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
@@ -81,11 +79,6 @@ struct MQPhuHuynhView: View {
         }
         .foregroundStyle(Color.black.opacity(0.85))
     }
-
-    static let giayPhep: String = {
-        guard let u = Bundle.main.url(forResource: "MQGiayPhepFluentEmoji", withExtension: "txt") else { return "" }
-        return (try? String(contentsOf: u, encoding: .utf8)) ?? ""
-    }()
 }
 
 /// Phép nhân hai chữ số cho người lớn; sai thì đổi phép khác.

@@ -103,7 +103,16 @@ final class AnimalGiftsTests: XCTestCase {
             XCTAssertFalse(p.dung(String(p.a * p.b + 1)))
             XCTAssertEqual(String(p.a * p.b).count, 2)
         }
-        XCTAssertTrue(MQPhuHuynhView.giayPhep.contains("MIT License"))
+    }
+
+    /// Bản iOS không còn hình Fluent Emoji: không kèm giấy phép, câu nguồn nói mọi hình do AI vẽ.
+    func testNguonHinh_KhongConFluent() {
+        XCTAssertNil(Bundle.main.url(forResource: "MQGiayPhepFluentEmoji", withExtension: "txt"))
+        XCTAssertEqual(MQNgu.tatCa.count, 25)
+        for n in MQNgu.tatCa {
+            XCTAssertFalse(n.phNguonND.contains("Fluent") || n.phNguonND.contains("MIT"), n.ma)
+            XCTAssertEqual(n.phNguonND.components(separatedBy: "Google Gemini").count, 3, n.ma)
+        }
     }
 
     func testDuChuVaCo_HangCoLuonBonTieng() {

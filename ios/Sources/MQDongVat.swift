@@ -2,7 +2,7 @@ import Foundation
 
 // Animal Gifts ("Bé mở quà") — app miễn phí cho các bé trên toàn thế giới, tên app chỉ dùng tiếng Anh (tách từ mini app trong AppQuanLyIOS, 27/12/2026). Mở hộp quà gặp con vật, nghe tên bằng
 // 25 thứ tiếng. KHÔNG gọi mạng, không thu thập gì, không quảng cáo. Mọi tên bắt đầu bằng MQ.
-// Nguồn: hình vẽ Fluent Emoji (MIT, MQGiayPhepFluentEmoji.txt phải đi kèm); hình "giống thật" vẽ bằng Gemini (không phải ảnh chụp — ghi rõ ở trang phụ huynh); giọng vi, ja,
+// Nguồn: mọi hình con vật vẽ bằng Gemini (không phải ảnh chụp — ghi rõ ở trang phụ huynh; bản Android còn hình Fluent Emoji, MIT); giọng vi, ja,
 // id của Vivibe (điều khoản 3.6 cho đóng gói vào app), 22 tiếng còn lại của Gemini TTS (tools/giong); nhạc tự tổng hợp. Thêm con/tiếng: D:\Code\scripts\be-mo-qua (README).
 
 /// Một thứ tiếng: giọng đọc + chữ trên màn hình. Danh sách ở ios/Chu/MQChu.json (tools/tao_chu.py sinh cùng lúc với bản Android ở chung/).
