@@ -13,6 +13,7 @@ không mua hàng, không thu thập dữ liệu. iOS 15+, Android 5+. Bundle/pac
 
 ## Luật nội dung
 - Con nào cũng thấy đủ cả thân; chỉ đọc TÊN con vật; chạm một lần = mở, chạm một lần nữa = đóng, chạm đâu trên màn cũng được (iOS).
+- Hộp quà luôn ra con chưa có trong bộ sưu tập trước; đủ bộ rồi mới vòng lại, mỗi vòng ra hết mới lặp, lưu trên máy (`MQLuotMo`, iOS).
 - Từ 27/12/2026 chỉ sửa bản iOS, bản Android để nguyên (chủ quán).
 - Tên app chỉ dùng tiếng Anh. Lần đầu mở app mời chọn tiếng; mọi lựa chọn nhớ cho lần sau.
 - Thêm tiếng: `tools/giong/` thu 60 tên → `chung/am`, thêm vào hai file JSON + cờ + `project.yml` + `store/mo_ta.py`; test hai bản kiểm đủ file.

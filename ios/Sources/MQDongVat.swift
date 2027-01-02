@@ -81,7 +81,35 @@ struct MQDongVat: Decodable, Equatable, Identifiable {
     }
 }
 
-/// Túi bốc ngẫu nhiên: ra đủ hết các con rồi mới lặp, và không bao giờ ra 1 con hai lần liền.
+/// Lượt mở hộp quà (chủ quán 02/01/2027: "luôn hiện con vật chưa mở, hết thì mới vòng lại"): con chưa có trong bộ sưu tập ra trước, đủ bộ
+/// rồi thì vòng lại, mỗi vòng cũng ra hết các con mới lặp. `MQKho` lưu cả ba trường trên máy nên tắt app mở lại vẫn tiếp tục.
+struct MQLuotMo: Equatable {
+    /// Bộ sưu tập: chỉ thêm, không bao giờ bớt.
+    var daMo: Set<String> = []
+    /// Các con đã ra trong vòng này.
+    var vong: Set<String> = []
+    var vuaRa: String?
+
+    /// `ds` = các con đang được phép ra (đúng kiểu hình, bỏ con phụ huynh ẩn).
+    mutating func boc(tu ds: [MQDongVat]) -> MQDongVat? {
+        // Không ra một con hai lần liền, trừ khi chỉ còn đúng con đó.
+        let khac = ds.filter { $0.id != vuaRa }
+        let duoc = khac.isEmpty ? ds : khac
+        var chon = duoc.filter { !daMo.contains($0.id) }
+        if chon.isEmpty { chon = duoc.filter { !vong.contains($0.id) } }
+        if chon.isEmpty {
+            vong.subtract(ds.map(\.id))
+            chon = duoc
+        }
+        guard let con = chon.randomElement() else { return nil }
+        daMo.insert(con.id)
+        vong.insert(con.id)
+        vuaRa = con.id
+        return con
+    }
+}
+
+/// Túi bốc ngẫu nhiên của câu đố: ra đủ hết các con rồi mới lặp, và không bao giờ ra 1 con hai lần liền.
 struct MQTui {
     private var conLai: [MQDongVat] = []
     private var vuaRa: MQDongVat?

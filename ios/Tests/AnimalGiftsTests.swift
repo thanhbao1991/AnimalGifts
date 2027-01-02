@@ -66,6 +66,124 @@ final class AnimalGiftsTests: XCTestCase {
         }
     }
 
+    // MARK: Mở hộp quà — con chưa có ra trước
+
+    @MainActor
+    private func voiKho(_ ten: String = #function, _ lam: @MainActor (UserDefaults) throws -> Void) throws {
+        let luu = try XCTUnwrap(UserDefaults(suiteName: ten))
+        luu.removePersistentDomain(forName: ten)
+        defer { luu.removePersistentDomain(forName: ten) }
+        try lam(luu)
+    }
+
+    private var moiMa: Set<String> { Set(MQDongVat.tatCa.map(\.id)) }
+
+    /// Lần nào cũng tạo lại MQKho từ cùng UserDefaults = tắt app mở lại sau mỗi con: bộ sưu tập vẫn đủ sau đúng 90 lần, mỗi vòng sau cũng ra
+    /// đủ 90 con, không con nào ra hai lần liền kể cả lúc sang vòng.
+    @MainActor
+    func testMoHop_TatAppMoLaiVanTiepTuc() throws {
+        try voiKho { luu in
+            let n = MQDongVat.tatCa.count
+            var truoc: MQDongVat?
+            for vong in 1...4 {
+                var daRa = Set<String>()
+                for _ in 0..<n {
+                    let con = try XCTUnwrap(MQKho(luu: luu).moHop(that: vong % 2 == 0))
+                    XCTAssertNotEqual(con, truoc)
+                    truoc = con
+                    daRa.insert(con.id)
+                }
+                XCTAssertEqual(daRa.count, n, "Vòng \(vong) lặp khi chưa ra hết")
+            }
+        }
+    }
+
+    /// Bé dùng bản cũ: chỉ có "mq.daMo" → giữ nguyên, 30 lần đầu ra đúng 30 con còn thiếu.
+    @MainActor
+    func testMoHop_BoSuuTapBanCuGiuNguyen() throws {
+        try voiKho { luu in
+            let cu = MQDongVat.tatCa.prefix(60).map(\.id)
+            luu.set(cu, forKey: "mq.daMo")
+            XCTAssertEqual(MQKho(luu: luu).daMo, Set(cu))
+            var daRa = Set<String>()
+            for _ in 0..<30 { daRa.insert(try XCTUnwrap(MQKho(luu: luu).moHop(that: false)).id) }
+            XCTAssertEqual(daRa, moiMa.subtracting(cu))
+            XCTAssertEqual(MQKho(luu: luu).daMo, moiMa)
+        }
+    }
+
+    /// Bản mới thêm con khi bé đang dở vòng 2: con mới ra trước, rồi mới tới phần còn lại của vòng.
+    @MainActor
+    func testMoHop_ConMoiRaTruocKhiDangVongHai() throws {
+        try voiKho { luu in
+            let ds = MQDongVat.tatCa.map(\.id)
+            let moi = Set(ds.suffix(5)), daRaVongHai = Set(ds.prefix(40))
+            luu.set(Array(moiMa.subtracting(moi)), forKey: "mq.daMo")
+            luu.set(Array(daRaVongHai), forKey: "mq.vong")
+            luu.set(ds[0], forKey: "mq.vuaRa")
+            var daRa: [String] = []
+            for _ in 0..<50 { daRa.append(try XCTUnwrap(MQKho(luu: luu).moHop(that: false)).id) }
+            XCTAssertEqual(Set(daRa.prefix(5)), moi)
+            XCTAssertEqual(Set(daRa), moiMa.subtracting(daRaVongHai))
+        }
+    }
+
+    /// Con ẩn không ra, không làm kẹt vòng, không mất khỏi bộ sưu tập; hiện lại thì tính là chưa ra.
+    @MainActor
+    func testMoHop_ConAnKhongKetVong_HienLaiLaChuaRa() throws {
+        try voiKho { luu in
+            let kho = MQKho(luu: luu)
+            let an = Array(MQDongVat.tatCa.prefix(3))
+            for con in an { XCTAssertTrue(kho.doiAn(con)) }
+            for _ in 1...2 {
+                var daRa = Set<String>()
+                for _ in 0..<87 { daRa.insert(try XCTUnwrap(kho.moHop(that: false)).id) }
+                XCTAssertEqual(daRa, moiMa.subtracting(an.map(\.id)))
+            }
+            // Hiện lại 3 con chưa từng mở: ra ngay 3 lần kế tiếp.
+            kho.hienHet()
+            XCTAssertEqual(Set(try (0..<3).map { _ in try XCTUnwrap(kho.moHop(that: false)).id }), Set(an.map(\.id)))
+            XCTAssertEqual(kho.daMo, moiMa)
+            // Hết vòng: cả 90 con đã ra. Ẩn rồi hiện lại một con đã có → vẫn trong bộ sưu tập, và là con duy nhất chưa ra của vòng.
+            let con = try XCTUnwrap(MQDongVat.tatCa.first { $0.id != luu.string(forKey: "mq.vuaRa") })
+            XCTAssertTrue(kho.doiAn(con))
+            XCTAssertEqual(kho.daMo, moiMa)
+            XCTAssertTrue(kho.doiAn(con))
+            XCTAssertEqual(MQKho(luu: luu).moHop(that: false), con)
+        }
+    }
+
+    /// Ẩn rồi hiện lại đúng con vừa ra lúc cả vòng đã hết: vẫn không được ra hai lần liền.
+    @MainActor
+    func testMoHop_HienLaiConVuaRaKhongRaLienHaiLan() throws {
+        for _ in 0..<30 {
+            try voiKho { luu in
+                let con = MQDongVat.tatCa[0]
+                luu.set(Array(moiMa), forKey: "mq.daMo")
+                luu.set(Array(moiMa), forKey: "mq.vong")
+                luu.set(con.id, forKey: "mq.vuaRa")
+                let mo = MQKho(luu: luu)
+                XCTAssertTrue(mo.doiAn(con))
+                XCTAssertTrue(mo.doiAn(con))
+                XCTAssertNotEqual(mo.moHop(that: false), con)
+            }
+        }
+    }
+
+    /// Kiểu "Giống thật" chỉ bốc trong danh sách đưa vào; hết danh sách đó thì vòng lại, con chỉ có hình vẽ vẫn là "chưa ra".
+    func testLuotMo_ChiBocTrongDanhSach() throws {
+        let du = Array(MQDongVat.tatCa.prefix(10)), coThat = Array(du.prefix(6))
+        var luot = MQLuotMo()
+        for _ in 0..<40 { XCTAssertTrue(coThat.contains(try XCTUnwrap(luot.boc(tu: coThat)))) }
+        XCTAssertEqual(luot.daMo, Set(coThat.map(\.id)))
+        let bon = Set(try (0..<4).map { _ in try XCTUnwrap(luot.boc(tu: du)).id })
+        XCTAssertEqual(bon, Set(du.suffix(4).map(\.id)))
+        // Còn đúng một con thì đành ra lại con đó; không còn con nào thì thôi.
+        XCTAssertEqual(luot.boc(tu: [du[0]]), du[0])
+        XCTAssertEqual(luot.boc(tu: [du[0]]), du[0])
+        XCTAssertNil(luot.boc(tu: []))
+    }
+
     @MainActor
     func testAnConVat_LuuLaiVaLuonConDuBonCon() throws {
         let ten = "thu-an-con-vat"

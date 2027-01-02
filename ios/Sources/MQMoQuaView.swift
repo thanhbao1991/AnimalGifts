@@ -10,7 +10,6 @@ struct MQMoQuaView: View {
     var moSan: MQDongVat?
     @EnvironmentObject private var am: MQAm
     @EnvironmentObject private var kho: MQKho
-    @State private var tui = MQTui()
     @State private var con: MQDongVat?
     @State private var daMo = false
     @State private var luot = 0
@@ -112,11 +111,10 @@ struct MQMoQuaView: View {
     }
 
     private func mo() {
-        guard let moi = tui.boc(that: that, an: kho.an) else { return }
+        guard let moi = kho.moHop(that: that) else { return }
         // Vừa đủ để con vật nhảy ra và bắt đầu đọc tên; đóng sớm hơn nữa thì tên vẫn đọc nốt.
         khoa(1)
         con = moi
-        kho.them(moi)
         luot += 1
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         am.keu(.mo)

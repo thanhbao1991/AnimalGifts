@@ -49,28 +49,41 @@ enum MQTab: String, CaseIterable {
 @MainActor
 final class MQKho: ObservableObject {
     private static let khoa = "mq.daMo"
+    private static let khoaVong = "mq.vong"
+    private static let khoaVuaRa = "mq.vuaRa"
     private static let khoaAn = "mq.an"
     /// Câu đố cần 4 hình khác nhau → luôn phải còn ít nhất chừng này con.
     static let itNhat = 4
 
     private let luu: UserDefaults
-    @Published private(set) var daMo: Set<String>
+    @Published private var luot: MQLuotMo
+    var daMo: Set<String> { luot.daMo }
     /// Phụ huynh ẩn (chủ quán 28/12/2026): không ra trong hộp quà, câu đố, bộ sưu tập. Lưu con ẨN chứ không lưu con hiện → bản sau thêm
     /// con mới thì con mới tự hiện.
     @Published private(set) var an: Set<String>
 
     init(luu: UserDefaults = .standard) {
         self.luu = luu
-        daMo = Set(luu.stringArray(forKey: Self.khoa) ?? [])
+        luot = MQLuotMo(daMo: Set(luu.stringArray(forKey: Self.khoa) ?? []),
+                        vong: Set(luu.stringArray(forKey: Self.khoaVong) ?? []),
+                        vuaRa: luu.string(forKey: Self.khoaVuaRa))
         let cu = Set(luu.stringArray(forKey: Self.khoaAn) ?? [])
         an = MQDongVat.dung(that: true, an: cu).count >= Self.itNhat ? cu : []
     }
 
     var hien: [MQDongVat] { MQDongVat.dung(that: false, an: an) }
 
-    func them(_ con: MQDongVat) {
-        guard daMo.insert(con.id).inserted else { return }
-        luu.set(daMo.sorted(), forKey: Self.khoa)
+    /// Mở một hộp quà: chọn con vật, ghi vào bộ sưu tập và lưu lượt ngay.
+    func moHop(that: Bool) -> MQDongVat? {
+        guard let con = luot.boc(tu: MQDongVat.dung(that: that, an: an)) else { return nil }
+        luuLuot()
+        return con
+    }
+
+    private func luuLuot() {
+        luu.set(luot.daMo.sorted(), forKey: Self.khoa)
+        luu.set(luot.vong.sorted(), forKey: Self.khoaVong)
+        luu.set(luot.vuaRa, forKey: Self.khoaVuaRa)
     }
 
     /// Ẩn ↔ hiện một con. Trả false khi không ẩn được nữa vì chỉ còn `itNhat` con.
@@ -89,6 +102,9 @@ final class MQKho: ObservableObject {
     private func datAn(_ moi: Set<String>) {
         an = moi
         luu.set(moi.sorted(), forKey: Self.khoaAn)
+        // Con bị ẩn rời khỏi vòng → lúc hiện lại được tính là chưa ra. Bộ sưu tập vẫn giữ con đó.
+        luot.vong.subtract(moi)
+        luuLuot()
     }
 }
 
